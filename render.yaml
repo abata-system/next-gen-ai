@@ -1,0 +1,20 @@
+# Blueprint Render (free tier). Catatan: layanan gratis "tidur" saat idle dan cold start bisa puluhan detik
+# (risiko ini sudah tercatat di Project Plan bagian E): panggil /health sebelum demo.
+services:
+  - type: web
+    name: abata-ai-service
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: SERVICE_API_KEY
+        generateValue: true        # salin nilai ini ke environment backend Express (AI_SERVICE_API_KEY)
+      - key: GEMINI_API_KEY
+        sync: false                # isi manual di dashboard Render
+      - key: LLM_MODEL
+        sync: false
+      - key: DATABASE_URL
+        sync: false                # URL PostgreSQL (Neon/Railway) agar riwayat persisten
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "20"

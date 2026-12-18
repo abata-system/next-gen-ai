@@ -1,0 +1,69 @@
+question_id,question_text,intent,scenario_id,scenario_topic,source_type,data_origin
+Q-0230,Saya mau mengajukan keluhan karena pesanan saya belum selesai padahal sudah menunggu.,keluhan,KL02,pesanan terlambat,synthetic_scenario_generation,synthetic
+Q-0101,"Untuk pesan Nasi Putih Saja, saya perlu membayar berapa?",tanya_produk,TP09,harga Nasi Putih Saja,synthetic_scenario_generation,synthetic
+Q-0017,"Untuk pesan Paket Nasi Kebuli Dada/Paha Atas, saya perlu membayar berapa?",tanya_produk,TP02,harga Paket Nasi Kebuli Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0022,Tolong jelaskan pilihan Paket Nasi Kebuli Dada/Paha Atas yang tersedia di menu.,tanya_produk,TP02,harga Paket Nasi Kebuli Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0135,Apa yang perlu saya lakukan untuk memilih menu dan jumlah?,pemesanan,PM02,memilih menu,synthetic_scenario_generation,synthetic
+Q-0208,Bagaimana alur memeriksa status pesanan dengan kode pesanan dari awal sampai selesai?,pemesanan,PM09,melihat status pesanan,synthetic_scenario_generation,synthetic
+Q-0296,Tolong kerjakan soal integral matematika saya.,lainnya,OT02,tugas sekolah,synthetic_scenario_generation,synthetic
+Q-0018,Apakah Paket Nasi Kebuli Dada/Paha Atas ada di daftar menu Abata?,tanya_produk,TP02,harga Paket Nasi Kebuli Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0299,Tolong jawab pertanyaan umum ini: Tolong kerjakan soal integral matematika saya.,lainnya,OT02,tugas sekolah,synthetic_scenario_generation,synthetic
+Q-0097,Berapa harga Nasi Putih Saja?,tanya_produk,TP09,harga Nasi Putih Saja,synthetic_scenario_generation,synthetic
+Q-0132,"Saya mau memilih menu dan jumlah, langkahnya bagaimana?",pemesanan,PM02,memilih menu,synthetic_scenario_generation,synthetic
+Q-0333,Saya ingin bertanya di luar urusan makanan. Laptop apa yang cocok untuk desain grafis?,lainnya,OT09,perangkat elektronik,synthetic_scenario_generation,synthetic
+Q-0231,"Tolong bantu cek, pesanan saya belum selesai padahal sudah menunggu.",keluhan,KL02,pesanan terlambat,synthetic_scenario_generation,synthetic
+Q-0013,Berapa harga Paket Nasi Kebuli Dada/Paha Atas?,tanya_produk,TP02,harga Paket Nasi Kebuli Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0280,"Tolong bantu cek, saya tidak bisa melihat status pesanan.",keluhan,KL09,pesanan sulit dilacak,synthetic_scenario_generation,synthetic
+Q-0281,"Ada kendala pada pesanan saya, saya tidak bisa melihat status pesanan.",keluhan,KL09,pesanan sulit dilacak,synthetic_scenario_generation,synthetic
+Q-0233,Bagaimana cara melaporkan jika pesanan saya belum selesai padahal sudah menunggu?,keluhan,KL02,pesanan terlambat,synthetic_scenario_generation,synthetic
+Q-0020,"Di katalog Abata, Paket Nasi Kebuli Dada/Paha Atas tercantum dengan harga berapa?",tanya_produk,TP02,harga Paket Nasi Kebuli Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0209,Apakah ada petunjuk untuk memeriksa status pesanan dengan kode pesanan?,pemesanan,PM09,melihat status pesanan,synthetic_scenario_generation,synthetic
+Q-0138,Bagaimana alur memilih menu dan jumlah dari awal sampai selesai?,pemesanan,PM02,memilih menu,synthetic_scenario_generation,synthetic
+Q-0203,"Untuk memeriksa status pesanan dengan kode pesanan, saya harus mulai dari mana?",pemesanan,PM09,melihat status pesanan,synthetic_scenario_generation,synthetic
+Q-0104,"Di katalog Abata, Nasi Putih Saja tercantum dengan harga berapa?",tanya_produk,TP09,harga Nasi Putih Saja,synthetic_scenario_generation,synthetic
+Q-0229,"Maaf, pesanan saya belum selesai padahal sudah menunggu. Bagaimana tindak lanjutnya?",keluhan,KL02,pesanan terlambat,synthetic_scenario_generation,synthetic
+Q-0140,"Saya belum paham cara memilih menu dan jumlah, bisa dibantu?",pemesanan,PM02,memilih menu,synthetic_scenario_generation,synthetic
+Q-0232,"Ada kendala pada pesanan saya, pesanan saya belum selesai padahal sudah menunggu.",keluhan,KL02,pesanan terlambat,synthetic_scenario_generation,synthetic
+Q-0137,Tolong pandu saya untuk memilih menu dan jumlah.,pemesanan,PM02,memilih menu,synthetic_scenario_generation,synthetic
+Q-0098,"Kalau saya mau beli Nasi Putih Saja, harganya berapa?",tanya_produk,TP09,harga Nasi Putih Saja,synthetic_scenario_generation,synthetic
+Q-0331,Laptop apa yang cocok untuk desain grafis?,lainnya,OT09,perangkat elektronik,synthetic_scenario_generation,synthetic
+Q-0207,Tolong pandu saya untuk memeriksa status pesanan dengan kode pesanan.,pemesanan,PM09,melihat status pesanan,synthetic_scenario_generation,synthetic
+Q-0016,Boleh info harga Paket Nasi Kebuli Dada/Paha Atas?,tanya_produk,TP02,harga Paket Nasi Kebuli Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0102,Apakah Nasi Putih Saja ada di daftar menu Abata?,tanya_produk,TP09,harga Nasi Putih Saja,synthetic_scenario_generation,synthetic
+Q-0201,Bagaimana cara memeriksa status pesanan dengan kode pesanan di Abata?,pemesanan,PM09,melihat status pesanan,synthetic_scenario_generation,synthetic
+Q-0021,Apakah Abata menyediakan Paket Nasi Kebuli Dada/Paha Atas?,tanya_produk,TP02,harga Paket Nasi Kebuli Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0228,"Saya mengalami masalah, pesanan saya belum selesai padahal sudah menunggu. Bisa dibantu?",keluhan,KL02,pesanan terlambat,synthetic_scenario_generation,synthetic
+Q-0019,Saya ingin tahu informasi tentang Paket Nasi Kebuli Dada/Paha Atas.,tanya_produk,TP02,harga Paket Nasi Kebuli Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0282,Bagaimana cara melaporkan jika saya tidak bisa melihat status pesanan?,keluhan,KL09,pesanan sulit dilacak,synthetic_scenario_generation,synthetic
+Q-0334,Tolong jawab pertanyaan umum ini: Laptop apa yang cocok untuk desain grafis?,lainnya,OT09,perangkat elektronik,synthetic_scenario_generation,synthetic
+Q-0100,Boleh info harga Nasi Putih Saja?,tanya_produk,TP09,harga Nasi Putih Saja,synthetic_scenario_generation,synthetic
+Q-0134,Bisa jelaskan prosedur memilih menu dan jumlah?,pemesanan,PM02,memilih menu,synthetic_scenario_generation,synthetic
+Q-0133,"Untuk memilih menu dan jumlah, saya harus mulai dari mana?",pemesanan,PM02,memilih menu,synthetic_scenario_generation,synthetic
+Q-0131,Bagaimana cara memilih menu dan jumlah di Abata?,pemesanan,PM02,memilih menu,synthetic_scenario_generation,synthetic
+Q-0335,Apakah kamu bisa membantu hal ini? Laptop apa yang cocok untuk desain grafis?,lainnya,OT09,perangkat elektronik,synthetic_scenario_generation,synthetic
+Q-0024,"Saya sedang melihat menu, bisa jelaskan Paket Nasi Kebuli Dada/Paha Atas?",tanya_produk,TP02,harga Paket Nasi Kebuli Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0139,Apakah ada petunjuk untuk memilih menu dan jumlah?,pemesanan,PM02,memilih menu,synthetic_scenario_generation,synthetic
+Q-0332,Bisa bantu saya? Laptop apa yang cocok untuk desain grafis?,lainnya,OT09,perangkat elektronik,synthetic_scenario_generation,synthetic
+Q-0234,Saya kurang puas karena pesanan saya belum selesai padahal sudah menunggu. Mohon bantuan admin.,keluhan,KL02,pesanan terlambat,synthetic_scenario_generation,synthetic
+Q-0204,Bisa jelaskan prosedur memeriksa status pesanan dengan kode pesanan?,pemesanan,PM09,melihat status pesanan,synthetic_scenario_generation,synthetic
+Q-0136,"Kalau ingin memilih menu dan jumlah, apakah bisa lewat website?",pemesanan,PM02,memilih menu,synthetic_scenario_generation,synthetic
+Q-0210,"Saya belum paham cara memeriksa status pesanan dengan kode pesanan, bisa dibantu?",pemesanan,PM09,melihat status pesanan,synthetic_scenario_generation,synthetic
+Q-0279,Saya mau mengajukan keluhan karena saya tidak bisa melihat status pesanan.,keluhan,KL09,pesanan sulit dilacak,synthetic_scenario_generation,synthetic
+Q-0014,"Kalau saya mau beli Paket Nasi Kebuli Dada/Paha Atas, harganya berapa?",tanya_produk,TP02,harga Paket Nasi Kebuli Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0106,Tolong jelaskan pilihan Nasi Putih Saja yang tersedia di menu.,tanya_produk,TP09,harga Nasi Putih Saja,synthetic_scenario_generation,synthetic
+Q-0015,Menu Paket Nasi Kebuli Dada/Paha Atas dijual berapa ya?,tanya_produk,TP02,harga Paket Nasi Kebuli Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0300,Apakah kamu bisa membantu hal ini? Tolong kerjakan soal integral matematika saya.,lainnya,OT02,tugas sekolah,synthetic_scenario_generation,synthetic
+Q-0206,"Kalau ingin memeriksa status pesanan dengan kode pesanan, apakah bisa lewat website?",pemesanan,PM09,melihat status pesanan,synthetic_scenario_generation,synthetic
+Q-0202,"Saya mau memeriksa status pesanan dengan kode pesanan, langkahnya bagaimana?",pemesanan,PM09,melihat status pesanan,synthetic_scenario_generation,synthetic
+Q-0278,"Maaf, saya tidak bisa melihat status pesanan. Bagaimana tindak lanjutnya?",keluhan,KL09,pesanan sulit dilacak,synthetic_scenario_generation,synthetic
+Q-0108,"Saya sedang melihat menu, bisa jelaskan Nasi Putih Saja?",tanya_produk,TP09,harga Nasi Putih Saja,synthetic_scenario_generation,synthetic
+Q-0297,Bisa bantu saya? Tolong kerjakan soal integral matematika saya.,lainnya,OT02,tugas sekolah,synthetic_scenario_generation,synthetic
+Q-0023,Harga satu porsi Paket Nasi Kebuli Dada/Paha Atas berapa?,tanya_produk,TP02,harga Paket Nasi Kebuli Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0107,Harga satu porsi Nasi Putih Saja berapa?,tanya_produk,TP09,harga Nasi Putih Saja,synthetic_scenario_generation,synthetic
+Q-0103,Saya ingin tahu informasi tentang Nasi Putih Saja.,tanya_produk,TP09,harga Nasi Putih Saja,synthetic_scenario_generation,synthetic
+Q-0283,Saya kurang puas karena saya tidak bisa melihat status pesanan. Mohon bantuan admin.,keluhan,KL09,pesanan sulit dilacak,synthetic_scenario_generation,synthetic
+Q-0205,Apa yang perlu saya lakukan untuk memeriksa status pesanan dengan kode pesanan?,pemesanan,PM09,melihat status pesanan,synthetic_scenario_generation,synthetic
+Q-0105,Apakah Abata menyediakan Nasi Putih Saja?,tanya_produk,TP09,harga Nasi Putih Saja,synthetic_scenario_generation,synthetic
+Q-0298,Saya ingin bertanya di luar urusan makanan. Tolong kerjakan soal integral matematika saya.,lainnya,OT02,tugas sekolah,synthetic_scenario_generation,synthetic
+Q-0099,Menu Nasi Putih Saja dijual berapa ya?,tanya_produk,TP09,harga Nasi Putih Saja,synthetic_scenario_generation,synthetic
+Q-0277,"Saya mengalami masalah, saya tidak bisa melihat status pesanan. Bisa dibantu?",keluhan,KL09,pesanan sulit dilacak,synthetic_scenario_generation,synthetic

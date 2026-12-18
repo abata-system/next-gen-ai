@@ -1,0 +1,3 @@
+model,uji_accuracy,uji_precision,uji_recall,uji_f1,uji_salah,cv_accuracy,cv_precision,cv_recall,cv_f1,cv_f1_std_fold,cv_salah,manual_informal,manual_ditolak_lainnya
+Naive Bayes,0.955882,0.95625,0.9375,0.943056,3,0.977941,0.979475,0.9625,0.969246,0.020821,6,0.736842,0.681818
+Logistic Regression,0.970588,0.971429,0.95,0.957504,2,0.981618,0.983709,0.96875,0.975023,0.019826,5,0.789474,0.590909

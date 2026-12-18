@@ -1,0 +1,11 @@
+menu_id,menu_name,menu_category,rice_type,main_item,price,menu_note,data_source,validation_status,availability_status,is_synthetic
+KBL-SAYAP,Paket Nasi Kebuli Sayap,Paket Nasi Kebuli,Kebuli,Sayap,19000,"Gambar menu mencantumkan free ice tea/mineral; syarat perlu konfirmasi.",Gambar menu Abata yang diberikan pengguna,Perlu konfirmasi pemilik,Perlu konfirmasi pemilik,False
+KBL-DADA-ATAS,Paket Nasi Kebuli Dada/Paha Atas,Paket Nasi Kebuli,Kebuli,Dada/Paha Atas,23000,"Gambar menu mencantumkan free ice tea/mineral; syarat perlu konfirmasi.",Gambar menu Abata yang diberikan pengguna,Perlu konfirmasi pemilik,Perlu konfirmasi pemilik,False
+KBL-PAHA-BAWAH,Paket Nasi Kebuli Paha Bawah,Paket Nasi Kebuli,Kebuli,Paha Bawah,21000,"Gambar menu mencantumkan free ice tea/mineral; syarat perlu konfirmasi.",Gambar menu Abata yang diberikan pengguna,Perlu konfirmasi pemilik,Perlu konfirmasi pemilik,False
+KBL-NASI,Nasi Kebuli Saja,Nasi,Kebuli,Tanpa ayam,8000,Harga mengikuti gambar menu.,Gambar menu Abata yang diberikan pengguna,Perlu konfirmasi pemilik,Perlu konfirmasi pemilik,False
+KBL-KULIT,Kulit,Kulit Ayam,Kebuli,Kulit,15000,Harga mengikuti gambar menu.,Gambar menu Abata yang diberikan pengguna,Perlu konfirmasi pemilik,Perlu konfirmasi pemilik,False
+PUTIH-SAYAP,Paket Nasi Putih Sayap,Paket Nasi Putih,Putih,Sayap,14000,"Gambar menu mencantumkan free ice tea/mineral; syarat perlu konfirmasi.",Gambar menu Abata yang diberikan pengguna,Perlu konfirmasi pemilik,Perlu konfirmasi pemilik,False
+PUTIH-DADA-ATAS,Paket Nasi Putih Dada/Paha Atas,Paket Nasi Putih,Putih,Dada/Paha Atas,18000,"Gambar menu mencantumkan free ice tea/mineral; syarat perlu konfirmasi.",Gambar menu Abata yang diberikan pengguna,Perlu konfirmasi pemilik,Perlu konfirmasi pemilik,False
+PUTIH-PAHA-BAWAH,Paket Nasi Putih Paha Bawah,Paket Nasi Putih,Putih,Paha Bawah,16000,"Gambar menu mencantumkan free ice tea/mineral; syarat perlu konfirmasi.",Gambar menu Abata yang diberikan pengguna,Perlu konfirmasi pemilik,Perlu konfirmasi pemilik,False
+PUTIH-NASI,Nasi Putih Saja,Nasi,Putih,Tanpa ayam,4000,Harga mengikuti gambar menu.,Gambar menu Abata yang diberikan pengguna,Perlu konfirmasi pemilik,Perlu konfirmasi pemilik,False
+PUTIH-KULIT,Kulit,Kulit Ayam,Putih,Kulit,10000,Harga mengikuti gambar menu.,Gambar menu Abata yang diberikan pengguna,Perlu konfirmasi pemilik,Perlu konfirmasi pemilik,False

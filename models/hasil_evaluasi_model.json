@@ -1,0 +1,590 @@
+{
+  "tim": "A26-CS162",
+  "penyusun": "Alya Khoirun Nur Aini (Next-Gen AI Engineer)",
+  "data": {
+    "train_file": "train.csv",
+    "test_file": "test.csv",
+    "jumlah_train": 272,
+    "jumlah_test": 68,
+    "skenario_train": 32,
+    "skenario_test": 8,
+    "kelas": [
+      "keluhan",
+      "lainnya",
+      "pemesanan",
+      "tanya_produk"
+    ],
+    "distribusi": [
+      {
+        "intent": "keluhan",
+        "train": 56,
+        "test": 14,
+        "train_%": 20.6,
+        "test_%": 20.6,
+        "skenario_train": 8,
+        "skenario_test": 2
+      },
+      {
+        "intent": "lainnya",
+        "train": 40,
+        "test": 10,
+        "train_%": 14.7,
+        "test_%": 14.7,
+        "skenario_train": 8,
+        "skenario_test": 2
+      },
+      {
+        "intent": "pemesanan",
+        "train": 80,
+        "test": 20,
+        "train_%": 29.4,
+        "test_%": 29.4,
+        "skenario_train": 8,
+        "skenario_test": 2
+      },
+      {
+        "intent": "tanya_produk",
+        "train": 96,
+        "test": 24,
+        "train_%": 35.3,
+        "test_%": 35.3,
+        "skenario_train": 8,
+        "skenario_test": 2
+      }
+    ],
+    "rasio_ketidakseimbangan": 2.4,
+    "pemeriksaan_pembagian_ds": {
+      "kolom train dan test sama": true,
+      "tidak ada nilai kosong": true,
+      "tidak ada skenario yang ada di train DAN test": true,
+      "tidak ada teks yang sama di train dan test": true,
+      "tidak ada question_id yang sama": true,
+      "tidak ada teks ganda dalam train": true,
+      "kelas train dan test sama": true
+    }
+  },
+  "preprocessing_version": "2.0",
+  "preprocessing_sha256": "4e2db1d5d4f711be797a6d79b26b27e677dbaafa1f20e60063bbc6b107f5697d",
+  "protokol": {
+    "validasi": "4-fold berbasis skenario di data latih (2 skenario per kelas per fold)",
+    "estimasi_stabilitas": "nested CV",
+    "data_uji": "test.csv dari DS, dipakai sekali",
+    "seed": 42,
+    "metrik_utama": "macro-F1"
+  },
+  "tuning": {
+    "Naive Bayes": {
+      "parameter_terbaik": {
+        "clf__alpha": "0.1",
+        "clf__fit_prior": "False",
+        "tfidf__ngram_range": "(1, 2)"
+      },
+      "f1_validasi": 0.9703,
+      "jumlah_kombinasi": 16
+    },
+    "Logistic Regression": {
+      "parameter_terbaik": {
+        "clf__C": "10",
+        "clf__class_weight": "balanced",
+        "tfidf__ngram_range": "(1, 2)"
+      },
+      "f1_validasi": 0.9746,
+      "jumlah_kombinasi": 12
+    }
+  },
+  "pengaruh_tuning": [
+    {
+      "index": 0,
+      "model": "Naive Bayes",
+      "konfigurasi": "default",
+      "CV nested: macro-F1": 0.9649,
+      "CV nested: salah": 7,
+      "UJI DS: macro-F1": 0.9384,
+      "UJI DS: accuracy": 0.9559,
+      "UJI DS: salah": 3
+    },
+    {
+      "index": 1,
+      "model": "Naive Bayes",
+      "konfigurasi": "tuned",
+      "CV nested: macro-F1": 0.9692,
+      "CV nested: salah": 6,
+      "UJI DS: macro-F1": 0.9431,
+      "UJI DS: accuracy": 0.9559,
+      "UJI DS: salah": 3
+    },
+    {
+      "index": 2,
+      "model": "Logistic Regression",
+      "konfigurasi": "default",
+      "CV nested: macro-F1": 0.9597,
+      "CV nested: salah": 8,
+      "UJI DS: macro-F1": 0.9575,
+      "UJI DS: accuracy": 0.9706,
+      "UJI DS: salah": 2
+    },
+    {
+      "index": 3,
+      "model": "Logistic Regression",
+      "konfigurasi": "tuned",
+      "CV nested: macro-F1": 0.975,
+      "CV nested: salah": 5,
+      "UJI DS: macro-F1": 0.9575,
+      "UJI DS: accuracy": 0.9706,
+      "UJI DS: salah": 2
+    }
+  ],
+  "penanganan_ketidakseimbangan": [
+    {
+      "index": 0,
+      "model": "Naive Bayes",
+      "strategi": "tanpa penanganan",
+      "CV: macro-F1": 0.9701,
+      "CV: recall lainnya": 0.85,
+      "UJI DS: macro-F1": 0.9209,
+      "UJI DS: accuracy": 0.9412
+    },
+    {
+      "index": 1,
+      "model": "Naive Bayes",
+      "strategi": "pembobotan",
+      "CV: macro-F1": 0.9706,
+      "CV: recall lainnya": 0.875,
+      "UJI DS: macro-F1": 0.9431,
+      "UJI DS: accuracy": 0.9559
+    },
+    {
+      "index": 2,
+      "model": "Naive Bayes",
+      "strategi": "oversampling",
+      "CV: macro-F1": 0.9686,
+      "CV: recall lainnya": 0.85,
+      "UJI DS: macro-F1": 0.8926,
+      "UJI DS: accuracy": 0.9118
+    },
+    {
+      "index": 3,
+      "model": "Logistic Regression",
+      "strategi": "tanpa penanganan",
+      "CV: macro-F1": 0.9699,
+      "CV: recall lainnya": 0.85,
+      "UJI DS: macro-F1": 0.9575,
+      "UJI DS: accuracy": 0.9706
+    },
+    {
+      "index": 4,
+      "model": "Logistic Regression",
+      "strategi": "pembobotan",
+      "CV: macro-F1": 0.975,
+      "CV: recall lainnya": 0.875,
+      "UJI DS: macro-F1": 0.9575,
+      "UJI DS: accuracy": 0.9706
+    },
+    {
+      "index": 5,
+      "model": "Logistic Regression",
+      "strategi": "oversampling",
+      "CV: macro-F1": 0.9699,
+      "CV: recall lainnya": 0.85,
+      "UJI DS: macro-F1": 0.9575,
+      "UJI DS: accuracy": 0.9706
+    }
+  ],
+  "ablasi_preprocessing": [
+    {
+      "index": 0,
+      "model": "Naive Bayes",
+      "preprocessing": "v1 (stem semua)",
+      "CV: macro-F1": 0.9706,
+      "UJI DS: macro-F1": 0.9431,
+      "akurasi informal": 0.6842,
+      "ditolak sbg lainnya": 0.6818
+    },
+    {
+      "index": 1,
+      "model": "Naive Bayes",
+      "preprocessing": "v2 (dipakai)",
+      "CV: macro-F1": 0.9706,
+      "UJI DS: macro-F1": 0.9431,
+      "akurasi informal": 0.7368,
+      "ditolak sbg lainnya": 0.6818
+    },
+    {
+      "index": 2,
+      "model": "Naive Bayes",
+      "preprocessing": "tanpa stemming",
+      "CV: macro-F1": 0.9743,
+      "UJI DS: macro-F1": 0.9431,
+      "akurasi informal": 0.7368,
+      "ditolak sbg lainnya": 0.5909
+    },
+    {
+      "index": 3,
+      "model": "Logistic Regression",
+      "preprocessing": "v1 (stem semua)",
+      "CV: macro-F1": 0.975,
+      "UJI DS: macro-F1": 0.9575,
+      "akurasi informal": 0.7368,
+      "ditolak sbg lainnya": 0.5909
+    },
+    {
+      "index": 4,
+      "model": "Logistic Regression",
+      "preprocessing": "v2 (dipakai)",
+      "CV: macro-F1": 0.975,
+      "UJI DS: macro-F1": 0.9575,
+      "akurasi informal": 0.7895,
+      "ditolak sbg lainnya": 0.5909
+    },
+    {
+      "index": 5,
+      "model": "Logistic Regression",
+      "preprocessing": "tanpa stemming",
+      "CV: macro-F1": 0.975,
+      "UJI DS: macro-F1": 0.9575,
+      "akurasi informal": 0.8421,
+      "ditolak sbg lainnya": 0.5455
+    }
+  ],
+  "evaluasi_uji_ds": {
+    "Naive Bayes": {
+      "accuracy": 0.9559,
+      "precision_macro": 0.9563,
+      "recall_macro": 0.9375,
+      "f1_macro": 0.9431,
+      "f1_weighted": 0.9552
+    },
+    "Logistic Regression": {
+      "accuracy": 0.9706,
+      "precision_macro": 0.9714,
+      "recall_macro": 0.95,
+      "f1_macro": 0.9575,
+      "f1_weighted": 0.9694
+    }
+  },
+  "per_kelas_uji_ds": {
+    "Naive Bayes": [
+      {
+        "kelas": "keluhan",
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1-score": 0.9333,
+        "support": 14.0
+      },
+      {
+        "kelas": "lainnya",
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8889,
+        "support": 10.0
+      },
+      {
+        "kelas": "pemesanan",
+        "precision": 0.95,
+        "recall": 0.95,
+        "f1-score": 0.95,
+        "support": 20.0
+      },
+      {
+        "kelas": "tanya_produk",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 24.0
+      }
+    ],
+    "Logistic Regression": [
+      {
+        "kelas": "keluhan",
+        "precision": 0.9333,
+        "recall": 1.0,
+        "f1-score": 0.9655,
+        "support": 14.0
+      },
+      {
+        "kelas": "lainnya",
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8889,
+        "support": 10.0
+      },
+      {
+        "kelas": "pemesanan",
+        "precision": 0.9524,
+        "recall": 1.0,
+        "f1-score": 0.9756,
+        "support": 20.0
+      },
+      {
+        "kelas": "tanya_produk",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 24.0
+      }
+    ]
+  },
+  "evaluasi_nested_cv": {
+    "Naive Bayes": {
+      "accuracy": 0.9779,
+      "precision_macro": 0.9795,
+      "recall_macro": 0.9625,
+      "f1_macro": 0.9692,
+      "f1_weighted": 0.9773,
+      "f1_macro_std_antar_fold": 0.0208,
+      "jumlah_salah": 6.0
+    },
+    "Logistic Regression": {
+      "accuracy": 0.9816,
+      "precision_macro": 0.9837,
+      "recall_macro": 0.9688,
+      "f1_macro": 0.975,
+      "f1_weighted": 0.9812,
+      "f1_macro_std_antar_fold": 0.0198,
+      "jumlah_salah": 5.0
+    }
+  },
+  "f1_per_fold": {
+    "Naive Bayes": [
+      0.9603,
+      0.9575,
+      0.9575,
+      1.0
+    ],
+    "Logistic Regression": [
+      0.9807,
+      0.9575,
+      0.9603,
+      1.0
+    ]
+  },
+  "evaluasi_manual": {
+    "ringkasan": {
+      "Naive Bayes | akurasi_informal": 0.737,
+      "Naive Bayes | ditolak_sebagai_lainnya": 0.682,
+      "Logistic Regression | akurasi_informal": 0.789,
+      "Logistic Regression | ditolak_sebagai_lainnya": 0.591
+    },
+    "jumlah": {
+      "in_domain": 19,
+      "ambiguous": 4,
+      "out_of_context": 22
+    },
+    "dampak_ambang_model_terpilih": {
+      "ood_ditolak_tanpa_ambang": 0.591,
+      "ood_ditolak_dengan_ambang": 0.773,
+      "informal_benar_tanpa_ambang": 0.789,
+      "informal_benar_dengan_ambang": 0.684
+    }
+  },
+  "ringkasan_perbandingan": [
+    {
+      "model": "Naive Bayes",
+      "uji_accuracy": 0.9559,
+      "uji_precision": 0.9562,
+      "uji_recall": 0.9375,
+      "uji_f1": 0.9431,
+      "uji_salah": 3,
+      "cv_accuracy": 0.9779,
+      "cv_precision": 0.9795,
+      "cv_recall": 0.9625,
+      "cv_f1": 0.9692,
+      "cv_f1_std_fold": 0.0208,
+      "cv_salah": 6,
+      "manual_informal": 0.7368,
+      "manual_ditolak_lainnya": 0.6818
+    },
+    {
+      "model": "Logistic Regression",
+      "uji_accuracy": 0.9706,
+      "uji_precision": 0.9714,
+      "uji_recall": 0.95,
+      "uji_f1": 0.9575,
+      "uji_salah": 2,
+      "cv_accuracy": 0.9816,
+      "cv_precision": 0.9837,
+      "cv_recall": 0.9688,
+      "cv_f1": 0.975,
+      "cv_f1_std_fold": 0.0198,
+      "cv_salah": 5,
+      "manual_informal": 0.7895,
+      "manual_ditolak_lainnya": 0.5909
+    }
+  ],
+  "model_terpilih": "Logistic Regression",
+  "model_lain": "Naive Bayes",
+  "alasan_pemilihan": "macro-F1 nested CV tertinggi; seri -> macro-F1 uji DS; seri -> simpangan baku antar-fold. Selisih antar-model kecil.",
+  "ambang_keyakinan": 0.5,
+  "tabel_ambang_cv": {
+    "Naive Bayes": [
+      {
+        "ambang": 0.0,
+        "accuracy": 0.9779,
+        "macro-F1": 0.9692,
+        "recall lainnya": 0.85,
+        "domain_dialihkan_ke_lainnya": 0
+      },
+      {
+        "ambang": 0.3,
+        "accuracy": 0.9816,
+        "macro-F1": 0.975,
+        "recall lainnya": 0.875,
+        "domain_dialihkan_ke_lainnya": 0
+      },
+      {
+        "ambang": 0.4,
+        "accuracy": 0.9816,
+        "macro-F1": 0.975,
+        "recall lainnya": 0.875,
+        "domain_dialihkan_ke_lainnya": 0
+      },
+      {
+        "ambang": 0.5,
+        "accuracy": 0.989,
+        "macro-F1": 0.9857,
+        "recall lainnya": 0.925,
+        "domain_dialihkan_ke_lainnya": 0
+      },
+      {
+        "ambang": 0.6,
+        "accuracy": 0.9816,
+        "macro-F1": 0.9764,
+        "recall lainnya": 0.925,
+        "domain_dialihkan_ke_lainnya": 2
+      },
+      {
+        "ambang": 0.7,
+        "accuracy": 0.9779,
+        "macro-F1": 0.9719,
+        "recall lainnya": 0.925,
+        "domain_dialihkan_ke_lainnya": 3
+      },
+      {
+        "ambang": 0.8,
+        "accuracy": 0.9779,
+        "macro-F1": 0.9725,
+        "recall lainnya": 0.975,
+        "domain_dialihkan_ke_lainnya": 5
+      }
+    ],
+    "Logistic Regression": [
+      {
+        "ambang": 0.0,
+        "accuracy": 0.9816,
+        "macro-F1": 0.975,
+        "recall lainnya": 0.875,
+        "domain_dialihkan_ke_lainnya": 0
+      },
+      {
+        "ambang": 0.3,
+        "accuracy": 0.9816,
+        "macro-F1": 0.975,
+        "recall lainnya": 0.875,
+        "domain_dialihkan_ke_lainnya": 0
+      },
+      {
+        "ambang": 0.4,
+        "accuracy": 0.9853,
+        "macro-F1": 0.98,
+        "recall lainnya": 0.9,
+        "domain_dialihkan_ke_lainnya": 0
+      },
+      {
+        "ambang": 0.5,
+        "accuracy": 0.989,
+        "macro-F1": 0.9857,
+        "recall lainnya": 0.925,
+        "domain_dialihkan_ke_lainnya": 0
+      },
+      {
+        "ambang": 0.6,
+        "accuracy": 0.9706,
+        "macro-F1": 0.965,
+        "recall lainnya": 0.95,
+        "domain_dialihkan_ke_lainnya": 6
+      },
+      {
+        "ambang": 0.7,
+        "accuracy": 0.875,
+        "macro-F1": 0.8675,
+        "recall lainnya": 0.95,
+        "domain_dialihkan_ke_lainnya": 32
+      },
+      {
+        "ambang": 0.8,
+        "accuracy": 0.8309,
+        "macro-F1": 0.8294,
+        "recall lainnya": 0.975,
+        "domain_dialihkan_ke_lainnya": 45
+      }
+    ]
+  },
+  "tabel_ambang_uji": [
+    {
+      "ambang": 0.0,
+      "accuracy": 0.9706,
+      "macro-F1": 0.9575,
+      "recall lainnya": 0.8,
+      "domain_dialihkan_ke_lainnya": 0
+    },
+    {
+      "ambang": 0.3,
+      "accuracy": 0.9706,
+      "macro-F1": 0.9575,
+      "recall lainnya": 0.8,
+      "domain_dialihkan_ke_lainnya": 0
+    },
+    {
+      "ambang": 0.4,
+      "accuracy": 0.9853,
+      "macro-F1": 0.9807,
+      "recall lainnya": 0.9,
+      "domain_dialihkan_ke_lainnya": 0
+    },
+    {
+      "ambang": 0.5,
+      "accuracy": 0.9853,
+      "macro-F1": 0.9807,
+      "recall lainnya": 0.9,
+      "domain_dialihkan_ke_lainnya": 0
+    },
+    {
+      "ambang": 0.6,
+      "accuracy": 0.9412,
+      "macro-F1": 0.9306,
+      "recall lainnya": 1.0,
+      "domain_dialihkan_ke_lainnya": 4
+    },
+    {
+      "ambang": 0.7,
+      "accuracy": 0.8088,
+      "macro-F1": 0.7811,
+      "recall lainnya": 1.0,
+      "domain_dialihkan_ke_lainnya": 13
+    },
+    {
+      "ambang": 0.8,
+      "accuracy": 0.7206,
+      "macro-F1": 0.652,
+      "recall lainnya": 1.0,
+      "domain_dialihkan_ke_lainnya": 19
+    }
+  ],
+  "model_akhir": {
+    "dilatih_pada": "train + test (340 pertanyaan)",
+    "kelas": [
+      "keluhan",
+      "lainnya",
+      "pemesanan",
+      "tanya_produk"
+    ]
+  },
+  "versi": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "pandas": "2.2.3",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "catatan": "Data sintetis dan bertemplate; metrik mengukur generalisasi ke skenario baru, bukan kinerja pada pelanggan nyata."
+}

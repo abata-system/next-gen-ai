@@ -1,0 +1,273 @@
+question_id,question_text,intent,scenario_id,scenario_topic,source_type,data_origin
+Q-0043,Saya ingin tahu informasi tentang Nasi Kebuli Saja.,tanya_produk,TP04,harga Nasi Kebuli Saja,synthetic_scenario_generation,synthetic
+Q-0151,Bagaimana cara mengirim pesanan melalui website di Abata?,pemesanan,PM04,mengirim pesanan,synthetic_scenario_generation,synthetic
+Q-0092,"Di katalog Abata, Paket Nasi Putih Paha Bawah tercantum dengan harga berapa?",tanya_produk,TP08,harga Paket Nasi Putih Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0162,"Saya mau mengisi informasi pemesanan, langkahnya bagaimana?",pemesanan,PM05,mengisi informasi pelanggan,synthetic_scenario_generation,synthetic
+Q-0248,Saya kurang puas karena jumlah makanan yang diterima kurang. Mohon bantuan admin.,keluhan,KL04,jumlah pesanan tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0172,"Saya mau memesan secara online, langkahnya bagaimana?",pemesanan,PM06,pemesanan online,synthetic_scenario_generation,synthetic
+Q-0261,Bagaimana cara melaporkan jika status pesanan saya belum berubah?,keluhan,KL06,status tidak diperbarui,synthetic_scenario_generation,synthetic
+Q-0058,Tolong jelaskan pilihan Kulit yang tersedia di menu.,tanya_produk,TP05,harga Kulit,synthetic_scenario_generation,synthetic
+Q-0193,"Untuk menunggu konfirmasi pembayaran manual, saya harus mulai dari mana?",pemesanan,PM08,konfirmasi pembayaran,synthetic_scenario_generation,synthetic
+Q-0311,Buatkan itinerary liburan tiga hari ke Bali.,lainnya,OT05,perjalanan,synthetic_scenario_generation,synthetic
+Q-0235,"Saya mengalami masalah, menu yang diterima berbeda dari pesanan. Bisa dibantu?",keluhan,KL03,menu tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0338,Saya ingin bertanya di luar urusan makanan. Bagaimana cara menghitung bunga deposito bank?,lainnya,OT10,keuangan umum,synthetic_scenario_generation,synthetic
+Q-0286,Saya mau mengajukan keluhan karena saya ingin menyampaikan masalah pada pesanan.,keluhan,KL10,perlu bantuan admin,synthetic_scenario_generation,synthetic
+Q-0095,Harga satu porsi Paket Nasi Putih Paha Bawah berapa?,tanya_produk,TP08,harga Paket Nasi Putih Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0200,"Saya belum paham cara menunggu konfirmasi pembayaran manual, bisa dibantu?",pemesanan,PM08,konfirmasi pembayaran,synthetic_scenario_generation,synthetic
+Q-0246,"Ada kendala pada pesanan saya, jumlah makanan yang diterima kurang.",keluhan,KL04,jumlah pesanan tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0285,"Maaf, saya ingin menyampaikan masalah pada pesanan. Bagaimana tindak lanjutnya?",keluhan,KL10,perlu bantuan admin,synthetic_scenario_generation,synthetic
+Q-0181,Bagaimana cara memesan langsung di outlet di Abata?,pemesanan,PM07,pemesanan langsung,synthetic_scenario_generation,synthetic
+Q-0129,Apakah ada petunjuk untuk melakukan pemesanan?,pemesanan,PM01,langkah awal memesan,synthetic_scenario_generation,synthetic
+Q-0073,Berapa harga Paket Nasi Putih Dada/Paha Atas?,tanya_produk,TP07,harga Paket Nasi Putih Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0273,"Tolong bantu cek, harga pada pesanan berbeda dari informasi katalog.",keluhan,KL08,harga berbeda,synthetic_scenario_generation,synthetic
+Q-0336,Bagaimana cara menghitung bunga deposito bank?,lainnya,OT10,keuangan umum,synthetic_scenario_generation,synthetic
+Q-0059,Harga satu porsi Kulit berapa?,tanya_produk,TP05,harga Kulit,synthetic_scenario_generation,synthetic
+Q-0055,Saya ingin tahu informasi tentang Kulit.,tanya_produk,TP05,harga Kulit,synthetic_scenario_generation,synthetic
+Q-0237,Saya mau mengajukan keluhan karena menu yang diterima berbeda dari pesanan.,keluhan,KL03,menu tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0010,Tolong jelaskan pilihan Paket Nasi Kebuli Sayap yang tersedia di menu.,tanya_produk,TP01,harga Paket Nasi Kebuli Sayap,synthetic_scenario_generation,synthetic
+Q-0035,Harga satu porsi Paket Nasi Kebuli Paha Bawah berapa?,tanya_produk,TP03,harga Paket Nasi Kebuli Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0251,Saya mau mengajukan keluhan karena pembayaran saya belum dikonfirmasi.,keluhan,KL05,pembayaran belum terkonfirmasi,synthetic_scenario_generation,synthetic
+Q-0144,Bisa jelaskan prosedur menentukan jumlah pesanan?,pemesanan,PM03,mengatur jumlah,synthetic_scenario_generation,synthetic
+Q-0037,Berapa harga Nasi Kebuli Saja?,tanya_produk,TP04,harga Nasi Kebuli Saja,synthetic_scenario_generation,synthetic
+Q-0148,Bagaimana alur menentukan jumlah pesanan dari awal sampai selesai?,pemesanan,PM03,mengatur jumlah,synthetic_scenario_generation,synthetic
+Q-0081,Apakah Abata menyediakan Paket Nasi Putih Dada/Paha Atas?,tanya_produk,TP07,harga Paket Nasi Putih Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0179,Apakah ada petunjuk untuk memesan secara online?,pemesanan,PM06,pemesanan online,synthetic_scenario_generation,synthetic
+Q-0276,Saya kurang puas karena harga pada pesanan berbeda dari informasi katalog. Mohon bantuan admin.,keluhan,KL08,harga berbeda,synthetic_scenario_generation,synthetic
+Q-0316,Bantu saya membuat aplikasi kalkulator dengan Python.,lainnya,OT06,pemrograman,synthetic_scenario_generation,synthetic
+Q-0007,Saya ingin tahu informasi tentang Paket Nasi Kebuli Sayap.,tanya_produk,TP01,harga Paket Nasi Kebuli Sayap,synthetic_scenario_generation,synthetic
+Q-0155,Apa yang perlu saya lakukan untuk mengirim pesanan melalui website?,pemesanan,PM04,mengirim pesanan,synthetic_scenario_generation,synthetic
+Q-0080,"Di katalog Abata, Paket Nasi Putih Dada/Paha Atas tercantum dengan harga berapa?",tanya_produk,TP07,harga Paket Nasi Putih Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0154,Bisa jelaskan prosedur mengirim pesanan melalui website?,pemesanan,PM04,mengirim pesanan,synthetic_scenario_generation,synthetic
+Q-0153,"Untuk mengirim pesanan melalui website, saya harus mulai dari mana?",pemesanan,PM04,mengirim pesanan,synthetic_scenario_generation,synthetic
+Q-0038,"Kalau saya mau beli Nasi Kebuli Saja, harganya berapa?",tanya_produk,TP04,harga Nasi Kebuli Saja,synthetic_scenario_generation,synthetic
+Q-0160,"Saya belum paham cara mengirim pesanan melalui website, bisa dibantu?",pemesanan,PM04,mengirim pesanan,synthetic_scenario_generation,synthetic
+Q-0308,Saya ingin bertanya di luar urusan makanan. Rekomendasikan film thriller yang bagus.,lainnya,OT04,hiburan,synthetic_scenario_generation,synthetic
+Q-0032,"Di katalog Abata, Paket Nasi Kebuli Paha Bawah tercantum dengan harga berapa?",tanya_produk,TP03,harga Paket Nasi Kebuli Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0090,Apakah Paket Nasi Putih Paha Bawah ada di daftar menu Abata?,tanya_produk,TP08,harga Paket Nasi Putih Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0268,Bagaimana cara melaporkan jika ada item pesanan yang belum diterima?,keluhan,KL07,item pesanan tertinggal,synthetic_scenario_generation,synthetic
+Q-0115,Saya ingin tahu informasi tentang Garlic dan Tar-tar.,tanya_produk,TP10,harga add-on Garlic dan Tar-tar,synthetic_scenario_generation,synthetic
+Q-0260,"Ada kendala pada pesanan saya, status pesanan saya belum berubah.",keluhan,KL06,status tidak diperbarui,synthetic_scenario_generation,synthetic
+Q-0118,Tolong jelaskan pilihan Garlic dan Tar-tar yang tersedia di menu.,tanya_produk,TP10,harga add-on Garlic dan Tar-tar,synthetic_scenario_generation,synthetic
+Q-0225,"Ada kendala pada pesanan saya, pesanan saya belum tercatat.",keluhan,KL01,pesanan belum tercatat,synthetic_scenario_generation,synthetic
+Q-0028,Boleh info harga Paket Nasi Kebuli Paha Bawah?,tanya_produk,TP03,harga Paket Nasi Kebuli Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0187,Tolong pandu saya untuk memesan langsung di outlet.,pemesanan,PM07,pemesanan langsung,synthetic_scenario_generation,synthetic
+Q-0291,Bagaimana prakiraan cuaca Surabaya besok?,lainnya,OT01,cuaca,synthetic_scenario_generation,synthetic
+Q-0314,Tolong jawab pertanyaan umum ini: Buatkan itinerary liburan tiga hari ke Bali.,lainnya,OT05,perjalanan,synthetic_scenario_generation,synthetic
+Q-0150,"Saya belum paham cara menentukan jumlah pesanan, bisa dibantu?",pemesanan,PM03,mengatur jumlah,synthetic_scenario_generation,synthetic
+Q-0046,Tolong jelaskan pilihan Nasi Kebuli Saja yang tersedia di menu.,tanya_produk,TP04,harga Nasi Kebuli Saja,synthetic_scenario_generation,synthetic
+Q-0236,"Maaf, menu yang diterima berbeda dari pesanan. Bagaimana tindak lanjutnya?",keluhan,KL03,menu tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0177,Tolong pandu saya untuk memesan secara online.,pemesanan,PM06,pemesanan online,synthetic_scenario_generation,synthetic
+Q-0249,"Saya mengalami masalah, pembayaran saya belum dikonfirmasi. Bisa dibantu?",keluhan,KL05,pembayaran belum terkonfirmasi,synthetic_scenario_generation,synthetic
+Q-0050,"Kalau saya mau beli Kulit, harganya berapa?",tanya_produk,TP05,harga Kulit,synthetic_scenario_generation,synthetic
+Q-0029,"Untuk pesan Paket Nasi Kebuli Paha Bawah, saya perlu membayar berapa?",tanya_produk,TP03,harga Paket Nasi Kebuli Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0088,Boleh info harga Paket Nasi Putih Paha Bawah?,tanya_produk,TP08,harga Paket Nasi Putih Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0183,"Untuk memesan langsung di outlet, saya harus mulai dari mana?",pemesanan,PM07,pemesanan langsung,synthetic_scenario_generation,synthetic
+Q-0011,Harga satu porsi Paket Nasi Kebuli Sayap berapa?,tanya_produk,TP01,harga Paket Nasi Kebuli Sayap,synthetic_scenario_generation,synthetic
+Q-0292,Bisa bantu saya? Bagaimana prakiraan cuaca Surabaya besok?,lainnya,OT01,cuaca,synthetic_scenario_generation,synthetic
+Q-0079,Saya ingin tahu informasi tentang Paket Nasi Putih Dada/Paha Atas.,tanya_produk,TP07,harga Paket Nasi Putih Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0317,Bisa bantu saya? Bantu saya membuat aplikasi kalkulator dengan Python.,lainnya,OT06,pemrograman,synthetic_scenario_generation,synthetic
+Q-0284,"Saya mengalami masalah, saya ingin menyampaikan masalah pada pesanan. Bisa dibantu?",keluhan,KL10,perlu bantuan admin,synthetic_scenario_generation,synthetic
+Q-0227,Saya kurang puas karena pesanan saya belum tercatat. Mohon bantuan admin.,keluhan,KL01,pesanan belum tercatat,synthetic_scenario_generation,synthetic
+Q-0086,"Kalau saya mau beli Paket Nasi Putih Paha Bawah, harganya berapa?",tanya_produk,TP08,harga Paket Nasi Putih Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0031,Saya ingin tahu informasi tentang Paket Nasi Kebuli Paha Bawah.,tanya_produk,TP03,harga Paket Nasi Kebuli Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0126,"Kalau ingin melakukan pemesanan, apakah bisa lewat website?",pemesanan,PM01,langkah awal memesan,synthetic_scenario_generation,synthetic
+Q-0247,Bagaimana cara melaporkan jika jumlah makanan yang diterima kurang?,keluhan,KL04,jumlah pesanan tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0147,Tolong pandu saya untuk menentukan jumlah pesanan.,pemesanan,PM03,mengatur jumlah,synthetic_scenario_generation,synthetic
+Q-0215,Apa yang perlu saya lakukan untuk mengambil pesanan atau menyerahkannya kepada kurir?,pemesanan,PM10,pengambilan atau kurir,synthetic_scenario_generation,synthetic
+Q-0111,Menu Garlic dan Tar-tar dijual berapa ya?,tanya_produk,TP10,harga add-on Garlic dan Tar-tar,synthetic_scenario_generation,synthetic
+Q-0068,"Di katalog Abata, Paket Nasi Putih Sayap tercantum dengan harga berapa?",tanya_produk,TP06,harga Paket Nasi Putih Sayap,synthetic_scenario_generation,synthetic
+Q-0122,"Saya mau melakukan pemesanan, langkahnya bagaimana?",pemesanan,PM01,langkah awal memesan,synthetic_scenario_generation,synthetic
+Q-0252,"Tolong bantu cek, pembayaran saya belum dikonfirmasi.",keluhan,KL05,pembayaran belum terkonfirmasi,synthetic_scenario_generation,synthetic
+Q-0051,Menu Kulit dijual berapa ya?,tanya_produk,TP05,harga Kulit,synthetic_scenario_generation,synthetic
+Q-0189,Apakah ada petunjuk untuk memesan langsung di outlet?,pemesanan,PM07,pemesanan langsung,synthetic_scenario_generation,synthetic
+Q-0109,Berapa harga Garlic dan Tar-tar?,tanya_produk,TP10,harga add-on Garlic dan Tar-tar,synthetic_scenario_generation,synthetic
+Q-0315,Apakah kamu bisa membantu hal ini? Buatkan itinerary liburan tiga hari ke Bali.,lainnya,OT05,perjalanan,synthetic_scenario_generation,synthetic
+Q-0117,Apakah Abata menyediakan Garlic dan Tar-tar?,tanya_produk,TP10,harga add-on Garlic dan Tar-tar,synthetic_scenario_generation,synthetic
+Q-0253,"Ada kendala pada pesanan saya, pembayaran saya belum dikonfirmasi.",keluhan,KL05,pembayaran belum terkonfirmasi,synthetic_scenario_generation,synthetic
+Q-0161,Bagaimana cara mengisi informasi pemesanan di Abata?,pemesanan,PM05,mengisi informasi pelanggan,synthetic_scenario_generation,synthetic
+Q-0159,Apakah ada petunjuk untuk mengirim pesanan melalui website?,pemesanan,PM04,mengirim pesanan,synthetic_scenario_generation,synthetic
+Q-0091,Saya ingin tahu informasi tentang Paket Nasi Putih Paha Bawah.,tanya_produk,TP08,harga Paket Nasi Putih Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0226,Bagaimana cara melaporkan jika pesanan saya belum tercatat?,keluhan,KL01,pesanan belum tercatat,synthetic_scenario_generation,synthetic
+Q-0146,"Kalau ingin menentukan jumlah pesanan, apakah bisa lewat website?",pemesanan,PM03,mengatur jumlah,synthetic_scenario_generation,synthetic
+Q-0288,"Ada kendala pada pesanan saya, saya ingin menyampaikan masalah pada pesanan.",keluhan,KL10,perlu bantuan admin,synthetic_scenario_generation,synthetic
+Q-0322,Bisa bantu saya? Apa obat yang tepat untuk sakit kepala?,lainnya,OT07,kesehatan,synthetic_scenario_generation,synthetic
+Q-0325,Apakah kamu bisa membantu hal ini? Apa obat yang tepat untuk sakit kepala?,lainnya,OT07,kesehatan,synthetic_scenario_generation,synthetic
+Q-0262,Saya kurang puas karena status pesanan saya belum berubah. Mohon bantuan admin.,keluhan,KL06,status tidak diperbarui,synthetic_scenario_generation,synthetic
+Q-0245,"Tolong bantu cek, jumlah makanan yang diterima kurang.",keluhan,KL04,jumlah pesanan tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0190,"Saya belum paham cara memesan langsung di outlet, bisa dibantu?",pemesanan,PM07,pemesanan langsung,synthetic_scenario_generation,synthetic
+Q-0082,Tolong jelaskan pilihan Paket Nasi Putih Dada/Paha Atas yang tersedia di menu.,tanya_produk,TP07,harga Paket Nasi Putih Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0003,Menu Paket Nasi Kebuli Sayap dijual berapa ya?,tanya_produk,TP01,harga Paket Nasi Kebuli Sayap,synthetic_scenario_generation,synthetic
+Q-0089,"Untuk pesan Paket Nasi Putih Paha Bawah, saya perlu membayar berapa?",tanya_produk,TP08,harga Paket Nasi Putih Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0182,"Saya mau memesan langsung di outlet, langkahnya bagaimana?",pemesanan,PM07,pemesanan langsung,synthetic_scenario_generation,synthetic
+Q-0174,Bisa jelaskan prosedur memesan secara online?,pemesanan,PM06,pemesanan online,synthetic_scenario_generation,synthetic
+Q-0178,Bagaimana alur memesan secara online dari awal sampai selesai?,pemesanan,PM06,pemesanan online,synthetic_scenario_generation,synthetic
+Q-0121,Bagaimana cara melakukan pemesanan di Abata?,pemesanan,PM01,langkah awal memesan,synthetic_scenario_generation,synthetic
+Q-0143,"Untuk menentukan jumlah pesanan, saya harus mulai dari mana?",pemesanan,PM03,mengatur jumlah,synthetic_scenario_generation,synthetic
+Q-0175,Apa yang perlu saya lakukan untuk memesan secara online?,pemesanan,PM06,pemesanan online,synthetic_scenario_generation,synthetic
+Q-0218,Bagaimana alur mengambil pesanan atau menyerahkannya kepada kurir dari awal sampai selesai?,pemesanan,PM10,pengambilan atau kurir,synthetic_scenario_generation,synthetic
+Q-0327,Bisa bantu saya? Jelaskan perkembangan politik nasional hari ini.,lainnya,OT08,berita politik,synthetic_scenario_generation,synthetic
+Q-0087,Menu Paket Nasi Putih Paha Bawah dijual berapa ya?,tanya_produk,TP08,harga Paket Nasi Putih Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0152,"Saya mau mengirim pesanan melalui website, langkahnya bagaimana?",pemesanan,PM04,mengirim pesanan,synthetic_scenario_generation,synthetic
+Q-0042,Apakah Nasi Kebuli Saja ada di daftar menu Abata?,tanya_produk,TP04,harga Nasi Kebuli Saja,synthetic_scenario_generation,synthetic
+Q-0267,"Ada kendala pada pesanan saya, ada item pesanan yang belum diterima.",keluhan,KL07,item pesanan tertinggal,synthetic_scenario_generation,synthetic
+Q-0244,Saya mau mengajukan keluhan karena jumlah makanan yang diterima kurang.,keluhan,KL04,jumlah pesanan tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0293,Saya ingin bertanya di luar urusan makanan. Bagaimana prakiraan cuaca Surabaya besok?,lainnya,OT01,cuaca,synthetic_scenario_generation,synthetic
+Q-0222,"Maaf, pesanan saya belum tercatat. Bagaimana tindak lanjutnya?",keluhan,KL01,pesanan belum tercatat,synthetic_scenario_generation,synthetic
+Q-0328,Saya ingin bertanya di luar urusan makanan. Jelaskan perkembangan politik nasional hari ini.,lainnya,OT08,berita politik,synthetic_scenario_generation,synthetic
+Q-0006,Apakah Paket Nasi Kebuli Sayap ada di daftar menu Abata?,tanya_produk,TP01,harga Paket Nasi Kebuli Sayap,synthetic_scenario_generation,synthetic
+Q-0069,Apakah Abata menyediakan Paket Nasi Putih Sayap?,tanya_produk,TP06,harga Paket Nasi Putih Sayap,synthetic_scenario_generation,synthetic
+Q-0324,Tolong jawab pertanyaan umum ini: Apa obat yang tepat untuk sakit kepala?,lainnya,OT07,kesehatan,synthetic_scenario_generation,synthetic
+Q-0220,"Saya belum paham cara mengambil pesanan atau menyerahkannya kepada kurir, bisa dibantu?",pemesanan,PM10,pengambilan atau kurir,synthetic_scenario_generation,synthetic
+Q-0199,Apakah ada petunjuk untuk menunggu konfirmasi pembayaran manual?,pemesanan,PM08,konfirmasi pembayaran,synthetic_scenario_generation,synthetic
+Q-0078,Apakah Paket Nasi Putih Dada/Paha Atas ada di daftar menu Abata?,tanya_produk,TP07,harga Paket Nasi Putih Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0192,"Saya mau menunggu konfirmasi pembayaran manual, langkahnya bagaimana?",pemesanan,PM08,konfirmasi pembayaran,synthetic_scenario_generation,synthetic
+Q-0110,"Kalau saya mau beli Garlic dan Tar-tar, harganya berapa?",tanya_produk,TP10,harga add-on Garlic dan Tar-tar,synthetic_scenario_generation,synthetic
+Q-0149,Apakah ada petunjuk untuk menentukan jumlah pesanan?,pemesanan,PM03,mengatur jumlah,synthetic_scenario_generation,synthetic
+Q-0309,Tolong jawab pertanyaan umum ini: Rekomendasikan film thriller yang bagus.,lainnya,OT04,hiburan,synthetic_scenario_generation,synthetic
+Q-0217,Tolong pandu saya untuk mengambil pesanan atau menyerahkannya kepada kurir.,pemesanan,PM10,pengambilan atau kurir,synthetic_scenario_generation,synthetic
+Q-0044,"Di katalog Abata, Nasi Kebuli Saja tercantum dengan harga berapa?",tanya_produk,TP04,harga Nasi Kebuli Saja,synthetic_scenario_generation,synthetic
+Q-0025,Berapa harga Paket Nasi Kebuli Paha Bawah?,tanya_produk,TP03,harga Paket Nasi Kebuli Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0048,"Saya sedang melihat menu, bisa jelaskan Nasi Kebuli Saja?",tanya_produk,TP04,harga Nasi Kebuli Saja,synthetic_scenario_generation,synthetic
+Q-0041,"Untuk pesan Nasi Kebuli Saja, saya perlu membayar berapa?",tanya_produk,TP04,harga Nasi Kebuli Saja,synthetic_scenario_generation,synthetic
+Q-0167,Tolong pandu saya untuk mengisi informasi pemesanan.,pemesanan,PM05,mengisi informasi pelanggan,synthetic_scenario_generation,synthetic
+Q-0064,Boleh info harga Paket Nasi Putih Sayap?,tanya_produk,TP06,harga Paket Nasi Putih Sayap,synthetic_scenario_generation,synthetic
+Q-0120,"Saya sedang melihat menu, bisa jelaskan Garlic dan Tar-tar?",tanya_produk,TP10,harga add-on Garlic dan Tar-tar,synthetic_scenario_generation,synthetic
+Q-0212,"Saya mau mengambil pesanan atau menyerahkannya kepada kurir, langkahnya bagaimana?",pemesanan,PM10,pengambilan atau kurir,synthetic_scenario_generation,synthetic
+Q-0224,"Tolong bantu cek, pesanan saya belum tercatat.",keluhan,KL01,pesanan belum tercatat,synthetic_scenario_generation,synthetic
+Q-0054,Apakah Kulit ada di daftar menu Abata?,tanya_produk,TP05,harga Kulit,synthetic_scenario_generation,synthetic
+Q-0310,Apakah kamu bisa membantu hal ini? Rekomendasikan film thriller yang bagus.,lainnya,OT04,hiburan,synthetic_scenario_generation,synthetic
+Q-0221,"Saya mengalami masalah, pesanan saya belum tercatat. Bisa dibantu?",keluhan,KL01,pesanan belum tercatat,synthetic_scenario_generation,synthetic
+Q-0171,Bagaimana cara memesan secara online di Abata?,pemesanan,PM06,pemesanan online,synthetic_scenario_generation,synthetic
+Q-0039,Menu Nasi Kebuli Saja dijual berapa ya?,tanya_produk,TP04,harga Nasi Kebuli Saja,synthetic_scenario_generation,synthetic
+Q-0329,Tolong jawab pertanyaan umum ini: Jelaskan perkembangan politik nasional hari ini.,lainnya,OT08,berita politik,synthetic_scenario_generation,synthetic
+Q-0176,"Kalau ingin memesan secara online, apakah bisa lewat website?",pemesanan,PM06,pemesanan online,synthetic_scenario_generation,synthetic
+Q-0194,Bisa jelaskan prosedur menunggu konfirmasi pembayaran manual?,pemesanan,PM08,konfirmasi pembayaran,synthetic_scenario_generation,synthetic
+Q-0001,Berapa harga Paket Nasi Kebuli Sayap?,tanya_produk,TP01,harga Paket Nasi Kebuli Sayap,synthetic_scenario_generation,synthetic
+Q-0290,Saya kurang puas karena saya ingin menyampaikan masalah pada pesanan. Mohon bantuan admin.,keluhan,KL10,perlu bantuan admin,synthetic_scenario_generation,synthetic
+Q-0125,Apa yang perlu saya lakukan untuk melakukan pemesanan?,pemesanan,PM01,langkah awal memesan,synthetic_scenario_generation,synthetic
+Q-0305,Apakah kamu bisa membantu hal ini? Siapa pemenang pertandingan sepak bola tadi malam?,lainnya,OT03,olahraga,synthetic_scenario_generation,synthetic
+Q-0254,Bagaimana cara melaporkan jika pembayaran saya belum dikonfirmasi?,keluhan,KL05,pembayaran belum terkonfirmasi,synthetic_scenario_generation,synthetic
+Q-0123,"Untuk melakukan pemesanan, saya harus mulai dari mana?",pemesanan,PM01,langkah awal memesan,synthetic_scenario_generation,synthetic
+Q-0049,Berapa harga Kulit?,tanya_produk,TP05,harga Kulit,synthetic_scenario_generation,synthetic
+Q-0074,"Kalau saya mau beli Paket Nasi Putih Dada/Paha Atas, harganya berapa?",tanya_produk,TP07,harga Paket Nasi Putih Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0185,Apa yang perlu saya lakukan untuk memesan langsung di outlet?,pemesanan,PM07,pemesanan langsung,synthetic_scenario_generation,synthetic
+Q-0264,"Maaf, ada item pesanan yang belum diterima. Bagaimana tindak lanjutnya?",keluhan,KL07,item pesanan tertinggal,synthetic_scenario_generation,synthetic
+Q-0320,Apakah kamu bisa membantu hal ini? Bantu saya membuat aplikasi kalkulator dengan Python.,lainnya,OT06,pemrograman,synthetic_scenario_generation,synthetic
+Q-0012,"Saya sedang melihat menu, bisa jelaskan Paket Nasi Kebuli Sayap?",tanya_produk,TP01,harga Paket Nasi Kebuli Sayap,synthetic_scenario_generation,synthetic
+Q-0337,Bisa bantu saya? Bagaimana cara menghitung bunga deposito bank?,lainnya,OT10,keuangan umum,synthetic_scenario_generation,synthetic
+Q-0289,Bagaimana cara melaporkan jika saya ingin menyampaikan masalah pada pesanan?,keluhan,KL10,perlu bantuan admin,synthetic_scenario_generation,synthetic
+Q-0040,Boleh info harga Nasi Kebuli Saja?,tanya_produk,TP04,harga Nasi Kebuli Saja,synthetic_scenario_generation,synthetic
+Q-0223,Saya mau mengajukan keluhan karena pesanan saya belum tercatat.,keluhan,KL01,pesanan belum tercatat,synthetic_scenario_generation,synthetic
+Q-0005,"Untuk pesan Paket Nasi Kebuli Sayap, saya perlu membayar berapa?",tanya_produk,TP01,harga Paket Nasi Kebuli Sayap,synthetic_scenario_generation,synthetic
+Q-0157,Tolong pandu saya untuk mengirim pesanan melalui website.,pemesanan,PM04,mengirim pesanan,synthetic_scenario_generation,synthetic
+Q-0045,Apakah Abata menyediakan Nasi Kebuli Saja?,tanya_produk,TP04,harga Nasi Kebuli Saja,synthetic_scenario_generation,synthetic
+Q-0256,"Saya mengalami masalah, status pesanan saya belum berubah. Bisa dibantu?",keluhan,KL06,status tidak diperbarui,synthetic_scenario_generation,synthetic
+Q-0197,Tolong pandu saya untuk menunggu konfirmasi pembayaran manual.,pemesanan,PM08,konfirmasi pembayaran,synthetic_scenario_generation,synthetic
+Q-0213,"Untuk mengambil pesanan atau menyerahkannya kepada kurir, saya harus mulai dari mana?",pemesanan,PM10,pengambilan atau kurir,synthetic_scenario_generation,synthetic
+Q-0258,Saya mau mengajukan keluhan karena status pesanan saya belum berubah.,keluhan,KL06,status tidak diperbarui,synthetic_scenario_generation,synthetic
+Q-0173,"Untuk memesan secara online, saya harus mulai dari mana?",pemesanan,PM06,pemesanan online,synthetic_scenario_generation,synthetic
+Q-0075,Menu Paket Nasi Putih Dada/Paha Atas dijual berapa ya?,tanya_produk,TP07,harga Paket Nasi Putih Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0170,"Saya belum paham cara mengisi informasi pemesanan, bisa dibantu?",pemesanan,PM05,mengisi informasi pelanggan,synthetic_scenario_generation,synthetic
+Q-0163,"Untuk mengisi informasi pemesanan, saya harus mulai dari mana?",pemesanan,PM05,mengisi informasi pelanggan,synthetic_scenario_generation,synthetic
+Q-0326,Jelaskan perkembangan politik nasional hari ini.,lainnya,OT08,berita politik,synthetic_scenario_generation,synthetic
+Q-0307,Bisa bantu saya? Rekomendasikan film thriller yang bagus.,lainnya,OT04,hiburan,synthetic_scenario_generation,synthetic
+Q-0083,Harga satu porsi Paket Nasi Putih Dada/Paha Atas berapa?,tanya_produk,TP07,harga Paket Nasi Putih Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0274,"Ada kendala pada pesanan saya, harga pada pesanan berbeda dari informasi katalog.",keluhan,KL08,harga berbeda,synthetic_scenario_generation,synthetic
+Q-0077,"Untuk pesan Paket Nasi Putih Dada/Paha Atas, saya perlu membayar berapa?",tanya_produk,TP07,harga Paket Nasi Putih Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0057,Apakah Abata menyediakan Kulit?,tanya_produk,TP05,harga Kulit,synthetic_scenario_generation,synthetic
+Q-0238,"Tolong bantu cek, menu yang diterima berbeda dari pesanan.",keluhan,KL03,menu tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0191,Bagaimana cara menunggu konfirmasi pembayaran manual di Abata?,pemesanan,PM08,konfirmasi pembayaran,synthetic_scenario_generation,synthetic
+Q-0053,"Untuk pesan Kulit, saya perlu membayar berapa?",tanya_produk,TP05,harga Kulit,synthetic_scenario_generation,synthetic
+Q-0158,Bagaimana alur mengirim pesanan melalui website dari awal sampai selesai?,pemesanan,PM04,mengirim pesanan,synthetic_scenario_generation,synthetic
+Q-0188,Bagaimana alur memesan langsung di outlet dari awal sampai selesai?,pemesanan,PM07,pemesanan langsung,synthetic_scenario_generation,synthetic
+Q-0036,"Saya sedang melihat menu, bisa jelaskan Paket Nasi Kebuli Paha Bawah?",tanya_produk,TP03,harga Paket Nasi Kebuli Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0269,Saya kurang puas karena ada item pesanan yang belum diterima. Mohon bantuan admin.,keluhan,KL07,item pesanan tertinggal,synthetic_scenario_generation,synthetic
+Q-0265,Saya mau mengajukan keluhan karena ada item pesanan yang belum diterima.,keluhan,KL07,item pesanan tertinggal,synthetic_scenario_generation,synthetic
+Q-0094,Tolong jelaskan pilihan Paket Nasi Putih Paha Bawah yang tersedia di menu.,tanya_produk,TP08,harga Paket Nasi Putih Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0052,Boleh info harga Kulit?,tanya_produk,TP05,harga Kulit,synthetic_scenario_generation,synthetic
+Q-0304,Tolong jawab pertanyaan umum ini: Siapa pemenang pertandingan sepak bola tadi malam?,lainnya,OT03,olahraga,synthetic_scenario_generation,synthetic
+Q-0060,"Saya sedang melihat menu, bisa jelaskan Kulit?",tanya_produk,TP05,harga Kulit,synthetic_scenario_generation,synthetic
+Q-0119,Harga satu porsi Garlic dan Tar-tar berapa?,tanya_produk,TP10,harga add-on Garlic dan Tar-tar,synthetic_scenario_generation,synthetic
+Q-0272,Saya mau mengajukan keluhan karena harga pada pesanan berbeda dari informasi katalog.,keluhan,KL08,harga berbeda,synthetic_scenario_generation,synthetic
+Q-0295,Apakah kamu bisa membantu hal ini? Bagaimana prakiraan cuaca Surabaya besok?,lainnya,OT01,cuaca,synthetic_scenario_generation,synthetic
+Q-0196,"Kalau ingin menunggu konfirmasi pembayaran manual, apakah bisa lewat website?",pemesanan,PM08,konfirmasi pembayaran,synthetic_scenario_generation,synthetic
+Q-0056,"Di katalog Abata, Kulit tercantum dengan harga berapa?",tanya_produk,TP05,harga Kulit,synthetic_scenario_generation,synthetic
+Q-0180,"Saya belum paham cara memesan secara online, bisa dibantu?",pemesanan,PM06,pemesanan online,synthetic_scenario_generation,synthetic
+Q-0242,"Saya mengalami masalah, jumlah makanan yang diterima kurang. Bisa dibantu?",keluhan,KL04,jumlah pesanan tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0263,"Saya mengalami masalah, ada item pesanan yang belum diterima. Bisa dibantu?",keluhan,KL07,item pesanan tertinggal,synthetic_scenario_generation,synthetic
+Q-0004,Boleh info harga Paket Nasi Kebuli Sayap?,tanya_produk,TP01,harga Paket Nasi Kebuli Sayap,synthetic_scenario_generation,synthetic
+Q-0130,"Saya belum paham cara melakukan pemesanan, bisa dibantu?",pemesanan,PM01,langkah awal memesan,synthetic_scenario_generation,synthetic
+Q-0066,Apakah Paket Nasi Putih Sayap ada di daftar menu Abata?,tanya_produk,TP06,harga Paket Nasi Putih Sayap,synthetic_scenario_generation,synthetic
+Q-0168,Bagaimana alur mengisi informasi pemesanan dari awal sampai selesai?,pemesanan,PM05,mengisi informasi pelanggan,synthetic_scenario_generation,synthetic
+Q-0002,"Kalau saya mau beli Paket Nasi Kebuli Sayap, harganya berapa?",tanya_produk,TP01,harga Paket Nasi Kebuli Sayap,synthetic_scenario_generation,synthetic
+Q-0275,Bagaimana cara melaporkan jika harga pada pesanan berbeda dari informasi katalog?,keluhan,KL08,harga berbeda,synthetic_scenario_generation,synthetic
+Q-0128,Bagaimana alur melakukan pemesanan dari awal sampai selesai?,pemesanan,PM01,langkah awal memesan,synthetic_scenario_generation,synthetic
+Q-0062,"Kalau saya mau beli Paket Nasi Putih Sayap, harganya berapa?",tanya_produk,TP06,harga Paket Nasi Putih Sayap,synthetic_scenario_generation,synthetic
+Q-0198,Bagaimana alur menunggu konfirmasi pembayaran manual dari awal sampai selesai?,pemesanan,PM08,konfirmasi pembayaran,synthetic_scenario_generation,synthetic
+Q-0093,Apakah Abata menyediakan Paket Nasi Putih Paha Bawah?,tanya_produk,TP08,harga Paket Nasi Putih Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0257,"Maaf, status pesanan saya belum berubah. Bagaimana tindak lanjutnya?",keluhan,KL06,status tidak diperbarui,synthetic_scenario_generation,synthetic
+Q-0047,Harga satu porsi Nasi Kebuli Saja berapa?,tanya_produk,TP04,harga Nasi Kebuli Saja,synthetic_scenario_generation,synthetic
+Q-0301,Siapa pemenang pertandingan sepak bola tadi malam?,lainnya,OT03,olahraga,synthetic_scenario_generation,synthetic
+Q-0008,"Di katalog Abata, Paket Nasi Kebuli Sayap tercantum dengan harga berapa?",tanya_produk,TP01,harga Paket Nasi Kebuli Sayap,synthetic_scenario_generation,synthetic
+Q-0216,"Kalau ingin mengambil pesanan atau menyerahkannya kepada kurir, apakah bisa lewat website?",pemesanan,PM10,pengambilan atau kurir,synthetic_scenario_generation,synthetic
+Q-0250,"Maaf, pembayaran saya belum dikonfirmasi. Bagaimana tindak lanjutnya?",keluhan,KL05,pembayaran belum terkonfirmasi,synthetic_scenario_generation,synthetic
+Q-0306,Rekomendasikan film thriller yang bagus.,lainnya,OT04,hiburan,synthetic_scenario_generation,synthetic
+Q-0145,Apa yang perlu saya lakukan untuk menentukan jumlah pesanan?,pemesanan,PM03,mengatur jumlah,synthetic_scenario_generation,synthetic
+Q-0116,"Di katalog Abata, Garlic dan Tar-tar tercantum dengan harga berapa?",tanya_produk,TP10,harga add-on Garlic dan Tar-tar,synthetic_scenario_generation,synthetic
+Q-0096,"Saya sedang melihat menu, bisa jelaskan Paket Nasi Putih Paha Bawah?",tanya_produk,TP08,harga Paket Nasi Putih Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0164,Bisa jelaskan prosedur mengisi informasi pemesanan?,pemesanan,PM05,mengisi informasi pelanggan,synthetic_scenario_generation,synthetic
+Q-0065,"Untuk pesan Paket Nasi Putih Sayap, saya perlu membayar berapa?",tanya_produk,TP06,harga Paket Nasi Putih Sayap,synthetic_scenario_generation,synthetic
+Q-0114,Apakah Garlic dan Tar-tar ada di daftar menu Abata?,tanya_produk,TP10,harga add-on Garlic dan Tar-tar,synthetic_scenario_generation,synthetic
+Q-0009,Apakah Abata menyediakan Paket Nasi Kebuli Sayap?,tanya_produk,TP01,harga Paket Nasi Kebuli Sayap,synthetic_scenario_generation,synthetic
+Q-0026,"Kalau saya mau beli Paket Nasi Kebuli Paha Bawah, harganya berapa?",tanya_produk,TP03,harga Paket Nasi Kebuli Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0072,"Saya sedang melihat menu, bisa jelaskan Paket Nasi Putih Sayap?",tanya_produk,TP06,harga Paket Nasi Putih Sayap,synthetic_scenario_generation,synthetic
+Q-0312,Bisa bantu saya? Buatkan itinerary liburan tiga hari ke Bali.,lainnya,OT05,perjalanan,synthetic_scenario_generation,synthetic
+Q-0166,"Kalau ingin mengisi informasi pemesanan, apakah bisa lewat website?",pemesanan,PM05,mengisi informasi pelanggan,synthetic_scenario_generation,synthetic
+Q-0030,Apakah Paket Nasi Kebuli Paha Bawah ada di daftar menu Abata?,tanya_produk,TP03,harga Paket Nasi Kebuli Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0211,Bagaimana cara mengambil pesanan atau menyerahkannya kepada kurir di Abata?,pemesanan,PM10,pengambilan atau kurir,synthetic_scenario_generation,synthetic
+Q-0085,Berapa harga Paket Nasi Putih Paha Bawah?,tanya_produk,TP08,harga Paket Nasi Putih Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0318,Saya ingin bertanya di luar urusan makanan. Bantu saya membuat aplikasi kalkulator dengan Python.,lainnya,OT06,pemrograman,synthetic_scenario_generation,synthetic
+Q-0169,Apakah ada petunjuk untuk mengisi informasi pemesanan?,pemesanan,PM05,mengisi informasi pelanggan,synthetic_scenario_generation,synthetic
+Q-0313,Saya ingin bertanya di luar urusan makanan. Buatkan itinerary liburan tiga hari ke Bali.,lainnya,OT05,perjalanan,synthetic_scenario_generation,synthetic
+Q-0287,"Tolong bantu cek, saya ingin menyampaikan masalah pada pesanan.",keluhan,KL10,perlu bantuan admin,synthetic_scenario_generation,synthetic
+Q-0323,Saya ingin bertanya di luar urusan makanan. Apa obat yang tepat untuk sakit kepala?,lainnya,OT07,kesehatan,synthetic_scenario_generation,synthetic
+Q-0076,Boleh info harga Paket Nasi Putih Dada/Paha Atas?,tanya_produk,TP07,harga Paket Nasi Putih Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0067,Saya ingin tahu informasi tentang Paket Nasi Putih Sayap.,tanya_produk,TP06,harga Paket Nasi Putih Sayap,synthetic_scenario_generation,synthetic
+Q-0142,"Saya mau menentukan jumlah pesanan, langkahnya bagaimana?",pemesanan,PM03,mengatur jumlah,synthetic_scenario_generation,synthetic
+Q-0063,Menu Paket Nasi Putih Sayap dijual berapa ya?,tanya_produk,TP06,harga Paket Nasi Putih Sayap,synthetic_scenario_generation,synthetic
+Q-0302,Bisa bantu saya? Siapa pemenang pertandingan sepak bola tadi malam?,lainnya,OT03,olahraga,synthetic_scenario_generation,synthetic
+Q-0219,Apakah ada petunjuk untuk mengambil pesanan atau menyerahkannya kepada kurir?,pemesanan,PM10,pengambilan atau kurir,synthetic_scenario_generation,synthetic
+Q-0303,Saya ingin bertanya di luar urusan makanan. Siapa pemenang pertandingan sepak bola tadi malam?,lainnya,OT03,olahraga,synthetic_scenario_generation,synthetic
+Q-0241,Saya kurang puas karena menu yang diterima berbeda dari pesanan. Mohon bantuan admin.,keluhan,KL03,menu tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0027,Menu Paket Nasi Kebuli Paha Bawah dijual berapa ya?,tanya_produk,TP03,harga Paket Nasi Kebuli Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0259,"Tolong bantu cek, status pesanan saya belum berubah.",keluhan,KL06,status tidak diperbarui,synthetic_scenario_generation,synthetic
+Q-0319,Tolong jawab pertanyaan umum ini: Bantu saya membuat aplikasi kalkulator dengan Python.,lainnya,OT06,pemrograman,synthetic_scenario_generation,synthetic
+Q-0271,"Maaf, harga pada pesanan berbeda dari informasi katalog. Bagaimana tindak lanjutnya?",keluhan,KL08,harga berbeda,synthetic_scenario_generation,synthetic
+Q-0214,Bisa jelaskan prosedur mengambil pesanan atau menyerahkannya kepada kurir?,pemesanan,PM10,pengambilan atau kurir,synthetic_scenario_generation,synthetic
+Q-0071,Harga satu porsi Paket Nasi Putih Sayap berapa?,tanya_produk,TP06,harga Paket Nasi Putih Sayap,synthetic_scenario_generation,synthetic
+Q-0270,"Saya mengalami masalah, harga pada pesanan berbeda dari informasi katalog. Bisa dibantu?",keluhan,KL08,harga berbeda,synthetic_scenario_generation,synthetic
+Q-0061,Berapa harga Paket Nasi Putih Sayap?,tanya_produk,TP06,harga Paket Nasi Putih Sayap,synthetic_scenario_generation,synthetic
+Q-0113,"Untuk pesan Garlic dan Tar-tar, saya perlu membayar berapa?",tanya_produk,TP10,harga add-on Garlic dan Tar-tar,synthetic_scenario_generation,synthetic
+Q-0294,Tolong jawab pertanyaan umum ini: Bagaimana prakiraan cuaca Surabaya besok?,lainnya,OT01,cuaca,synthetic_scenario_generation,synthetic
+Q-0034,Tolong jelaskan pilihan Paket Nasi Kebuli Paha Bawah yang tersedia di menu.,tanya_produk,TP03,harga Paket Nasi Kebuli Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0070,Tolong jelaskan pilihan Paket Nasi Putih Sayap yang tersedia di menu.,tanya_produk,TP06,harga Paket Nasi Putih Sayap,synthetic_scenario_generation,synthetic
+Q-0255,Saya kurang puas karena pembayaran saya belum dikonfirmasi. Mohon bantuan admin.,keluhan,KL05,pembayaran belum terkonfirmasi,synthetic_scenario_generation,synthetic
+Q-0195,Apa yang perlu saya lakukan untuk menunggu konfirmasi pembayaran manual?,pemesanan,PM08,konfirmasi pembayaran,synthetic_scenario_generation,synthetic
+Q-0330,Apakah kamu bisa membantu hal ini? Jelaskan perkembangan politik nasional hari ini.,lainnya,OT08,berita politik,synthetic_scenario_generation,synthetic
+Q-0239,"Ada kendala pada pesanan saya, menu yang diterima berbeda dari pesanan.",keluhan,KL03,menu tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0243,"Maaf, jumlah makanan yang diterima kurang. Bagaimana tindak lanjutnya?",keluhan,KL04,jumlah pesanan tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0321,Apa obat yang tepat untuk sakit kepala?,lainnya,OT07,kesehatan,synthetic_scenario_generation,synthetic
+Q-0184,Bisa jelaskan prosedur memesan langsung di outlet?,pemesanan,PM07,pemesanan langsung,synthetic_scenario_generation,synthetic
+Q-0165,Apa yang perlu saya lakukan untuk mengisi informasi pemesanan?,pemesanan,PM05,mengisi informasi pelanggan,synthetic_scenario_generation,synthetic
+Q-0186,"Kalau ingin memesan langsung di outlet, apakah bisa lewat website?",pemesanan,PM07,pemesanan langsung,synthetic_scenario_generation,synthetic
+Q-0124,Bisa jelaskan prosedur melakukan pemesanan?,pemesanan,PM01,langkah awal memesan,synthetic_scenario_generation,synthetic
+Q-0112,Boleh info harga Garlic dan Tar-tar?,tanya_produk,TP10,harga add-on Garlic dan Tar-tar,synthetic_scenario_generation,synthetic
+Q-0266,"Tolong bantu cek, ada item pesanan yang belum diterima.",keluhan,KL07,item pesanan tertinggal,synthetic_scenario_generation,synthetic
+Q-0156,"Kalau ingin mengirim pesanan melalui website, apakah bisa lewat website?",pemesanan,PM04,mengirim pesanan,synthetic_scenario_generation,synthetic
+Q-0340,Apakah kamu bisa membantu hal ini? Bagaimana cara menghitung bunga deposito bank?,lainnya,OT10,keuangan umum,synthetic_scenario_generation,synthetic
+Q-0033,Apakah Abata menyediakan Paket Nasi Kebuli Paha Bawah?,tanya_produk,TP03,harga Paket Nasi Kebuli Paha Bawah,synthetic_scenario_generation,synthetic
+Q-0240,Bagaimana cara melaporkan jika menu yang diterima berbeda dari pesanan?,keluhan,KL03,menu tidak sesuai,synthetic_scenario_generation,synthetic
+Q-0084,"Saya sedang melihat menu, bisa jelaskan Paket Nasi Putih Dada/Paha Atas?",tanya_produk,TP07,harga Paket Nasi Putih Dada/Paha Atas,synthetic_scenario_generation,synthetic
+Q-0141,Bagaimana cara menentukan jumlah pesanan di Abata?,pemesanan,PM03,mengatur jumlah,synthetic_scenario_generation,synthetic
+Q-0339,Tolong jawab pertanyaan umum ini: Bagaimana cara menghitung bunga deposito bank?,lainnya,OT10,keuangan umum,synthetic_scenario_generation,synthetic
+Q-0127,Tolong pandu saya untuk melakukan pemesanan.,pemesanan,PM01,langkah awal memesan,synthetic_scenario_generation,synthetic

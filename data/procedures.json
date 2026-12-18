@@ -1,0 +1,25 @@
+{
+  "_sumber": "Disusun dari Project Plan A26-CS162 (bagian B dan D: alur sistem). Perlu ditinjau dan disetujui pemilik UMKM sebelum dipakai di produksi. Detail yang tidak ada di Project Plan (jam buka, alamat, metode pembayaran, promo) sengaja TIDAK ditulis.",
+  "items": [
+    {"id": "prosedur-langkah-awal", "title": "Langkah awal memesan secara online",
+     "text": "Cara memesan online di Abata: buka aplikasi atau website melalui browser, lihat katalog menu dan harga, pilih menu yang diinginkan, tentukan jumlah, isi informasi pemesanan (nama dan nomor kontak), lalu kirim pesanan."},
+    {"id": "prosedur-memilih-menu", "title": "Memilih menu",
+     "text": "Untuk memilih menu, buka halaman katalog, lihat daftar menu beserta harga dan status ketersediaannya, lalu pilih menu yang diinginkan. Menu yang tidak tersedia ditandai dan tidak dapat dipesan."},
+    {"id": "prosedur-mengatur-jumlah", "title": "Mengatur jumlah pesanan",
+     "text": "Setelah memilih menu, tentukan jumlah pesanan untuk setiap menu. Jumlah harus lebih dari 0."},
+    {"id": "prosedur-mengisi-informasi", "title": "Mengisi informasi pemesanan",
+     "text": "Lengkapi informasi pemesanan seperti nama dan nomor kontak yang bisa dihubungi. Data yang kosong atau formatnya salah akan ditolak dengan pesan yang jelas, dan pesanan tidak tersimpan sampai data benar."},
+    {"id": "prosedur-mengirim-pesanan", "title": "Mengirim pesanan dan kode pesanan",
+     "text": "Setelah informasi lengkap, kirim pesanan. Pesanan tersimpan dengan status Menunggu pembayaran dan pelanggan menerima kode pesanan yang ditampilkan di layar. Simpan kode pesanan untuk melacak status."},
+    {"id": "prosedur-pemesanan-langsung", "title": "Pemesanan langsung di outlet",
+     "text": "Pelanggan yang membeli langsung di outlet menyampaikan pesanan kepada petugas. Admin mencatat pesanan tersebut di dashboard, dan pesanan offline dikelola bersama pesanan online."},
+    {"id": "prosedur-pembayaran", "title": "Pembayaran dan konfirmasi pembayaran",
+     "text": "Pembayaran dikonfirmasi secara manual oleh pemilik setelah pembayaran diterima, lalu status pesanan berubah menjadi Dibayar. Untuk metode pembayaran yang tersedia, silakan tanyakan kepada admin."},
+    {"id": "prosedur-status-pesanan", "title": "Melihat status pesanan",
+     "text": "Untuk melihat status pesanan, masukkan kode pesanan di halaman lacak status. Status berubah mengikuti pembaruan pemilik dengan urutan: Menunggu pembayaran, Dibayar, Diproses, Siap diambil atau diserahkan ke kurir, lalu Selesai."},
+    {"id": "prosedur-pengambilan-kurir", "title": "Pengambilan pesanan atau kurir",
+     "text": "Setelah pesanan berstatus siap, pesanan dapat diambil sendiri oleh pelanggan atau diserahkan kepada kurir."},
+    {"id": "faq-cakupan-asisten", "title": "Cakupan bantuan asisten",
+     "text": "Asisten ini membantu menjawab pertanyaan seputar menu, harga, ketersediaan produk, dan cara pemesanan di Abata Saudi Fried Chicken. Keluhan diteruskan ke pemilik untuk ditindaklanjuti."}
+  ]
+}
