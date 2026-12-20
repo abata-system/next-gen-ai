@@ -1,0 +1,145 @@
+review_id,review_text,sentiment,topic,data_origin
+S-001,Ayam goreng Abata renyah enak banget dan saya sangat puas.,positif,rasa_ayam,synthetic
+S-002,Rasa ayam krispinya mantap gurih bumbunya meresap dan memuaskan.,positif,rasa_ayam,synthetic
+S-003,Daging ayamnya lembut juicy enak dan tidak berminyak sangat recommended.,positif,rasa_ayam,synthetic
+S-004,Fried chicken di sini rasanya lezat mantap bikin nagih dan bagus kualitasnya.,positif,rasa_ayam,synthetic
+S-005,Kulit ayamnya garing renyah enak sekali bumbunya pas tidak mengecewakan.,positif,rasa_ayam,synthetic
+S-006,Ayamnya luar biasa enak segar hangat dan sangat cocok di lidah saya.,positif,rasa_ayam,synthetic
+S-007,Nasi kebulinya wangi rempah enak banget dan porsinya memuaskan.,positif,nasi_kebuli,synthetic
+S-008,Aroma nasi kebuli harum lezat otentik dan rasanya mantap sekali.,positif,nasi_kebuli,synthetic
+S-009,Paket nasi kebuli sayap jadi favorit saya porsinya pas enak dan puas.,positif,nasi_kebuli,synthetic
+S-010,Nasi kebulinya pulen segar hangat dan sangat cocok dipadu ayam goreng.,positif,nasi_kebuli,synthetic
+S-011,Makan nasi kebuli dada di sini benar-benar puas rasanya lezat dan mantap.,positif,nasi_kebuli,synthetic
+S-012,Paket nasi putih paha bawah juga enak gurih dan sangat mengenyangkan.,positif,nasi_kebuli,synthetic
+S-013,Harganya sangat murah terjangkau dan kualitas rasanya enak memuaskan.,positif,harga,synthetic
+S-014,Harga paket nasi kebulinya ramah di kantong worth it dan sangat bagus.,positif,harga,synthetic
+S-015,Worth it banget beli di sini murah porsi banyak dan tidak mengecewakan.,positif,harga,synthetic
+S-016,Dengan harga terjangkau sudah dapat paket lengkap enak dan puas.,positif,harga,synthetic
+S-017,Menu tambahannya murah cocok buat mahasiswa dan sangat recommended.,positif,harga,synthetic
+S-018,Harga sesuai dengan katalog web jujur jelas dan sepadan dengan rasa.,positif,harga,synthetic
+S-019,Pesan lewat website gampang banget cepat praktis dan sangat membantu.,positif,website,synthetic
+S-020,Alur pemesanan online jelas mudah dipahami dan kode pesanan lancar.,positif,website,synthetic
+S-021,Sangat praktis bisa lihat katalog harga lalu checkout mudah dari HP.,positif,website,synthetic
+S-022,Tampilan webnya rapi bagus sederhana dan gampang dipakai pesan makan.,positif,website,synthetic
+S-023,Fitur lacak status pesanan sangat membantu jelas dan memuaskan.,positif,website,synthetic
+S-024,Upload bukti pembayaran cepat lancar tanpa error dan langsung diverifikasi.,positif,website,synthetic
+S-025,Pesanan cepat sekali diproses dan sampai masih hangat sangat puas.,positif,kecepatan,synthetic
+S-026,Pelayanan cepat sigap tidak perlu menunggu lama saat ambil di outlet.,positif,kecepatan,synthetic
+S-027,Baru konfirmasi pembayaran langsung segera dikerjakan dengan cepat dan ramah.,positif,kecepatan,synthetic
+S-028,Pengiriman cepat tepat waktu makanan tiba hangat dalam kondisi bagus.,positif,kecepatan,synthetic
+S-029,Respon admin cepat sopan dan langsung membantu menindaklanjuti pesanan.,positif,kecepatan,synthetic
+S-030,Proses pesanan lancar tidak terlambat dan sangat menyenangkan.,positif,kecepatan,synthetic
+S-031,Sambal hijaunya segar pedasnya mantap enak banget cocok buat ayam.,positif,addon,synthetic
+S-032,Saus garlic dan tartar rasanya gurih lezat bikin paket makin nikmat.,positif,addon,synthetic
+S-033,Tambahan saus kejunya enak lembut gurih dan sangat recommended.,positif,addon,synthetic
+S-034,Sambal bawangnya mantap pedasnya pas enak dan memuaskan.,positif,addon,synthetic
+S-035,Susu kurmanya segar dingin manisnya pas enak cocok teman makan.,positif,addon,synthetic
+S-036,Semua saus add-on segar berkualitas bagus dan tidak mengecewakan.,positif,addon,synthetic
+S-037,Kemasan makanannya rapi bersih aman dan tidak ada saus yang tumpah.,positif,kemasan,synthetic
+S-038,Makanan dikemas rapi rapat sehingga ayam tetap krispi hangat sampai rumah.,positif,kemasan,synthetic
+S-039,Packingnya bagus bersih higienis dan rapi sekali saat diterima.,positif,kemasan,synthetic
+S-040,Catatan sambal dipisah diperhatikan dengan baik kemasan aman dan rapi.,positif,kemasan,synthetic
+S-041,Pesanan banyak dikemas tertata rapi lengkap dan tidak berantakan.,positif,kemasan,synthetic
+S-042,Wadah makanannya kuat bersih rapi dan sangat memuaskan.,positif,kemasan,synthetic
+S-043,Pasti bakal pesan lagi karena rasanya enak mantap dan konsisten.,positif,repeat_order,synthetic
+S-044,Sudah langganan dan selalu puas senang setiap kali membeli di Abata.,positif,repeat_order,synthetic
+S-045,Bakal saya rekomendasikan ke teman kampus karena enak dan recommended.,positif,repeat_order,synthetic
+S-046,Lain kali mau pesan menu lain lagi karena pengalaman kemarin memuaskan.,positif,repeat_order,synthetic
+S-047,Sangat puas repeat order di sini pelayanan bagus dan rasanya mantap.,positif,repeat_order,synthetic
+S-048,Selalu jadi pilihan makan siang favorit karena enak cepat dan murah.,positif,repeat_order,synthetic
+S-049,Adminnya ramah sopan komunikatif dan jelas saat mengonfirmasi pesanan.,positif,pelayanan,synthetic
+S-050,Pelayanan di outlet sangat baik ramah cepat dan menyenangkan.,positif,pelayanan,synthetic
+S-051,Asisten chat sangat membantu ramah dan cepat menjawab harga menu.,positif,pelayanan,synthetic
+S-052,Terima kasih pelayanannya memuaskan sopan dan sangat responsif.,positif,pelayanan,synthetic
+S-053,Pemiliknya ramah baik dan cepat tanggap sangat puas belanja di sini.,positif,pelayanan,synthetic
+S-054,Informasi pesanan selalu tepat lengkap dan sangat memuaskan.,positif,pelayanan,synthetic
+S-055,Porsi nasi dan ayamnya besar lengkap pas dan sangat mengenyangkan.,positif,porsi,synthetic
+S-056,Satu paket porsinya mantap bikin kenyang sampai sore sangat puas.,positif,porsi,synthetic
+S-057,Potongan ayam dadanya besar tebal sesuai katalog dan enak sekali.,positif,porsi,synthetic
+S-058,Isiannya lengkap sesuai pesanan tidak ada yang kurang sangat bagus.,positif,porsi,synthetic
+S-059,Jumlah item pesanan sesuai tepat lengkap dan kemasannya rapi.,positif,porsi,synthetic
+S-060,Porsi sambal dan lauknya melimpah memuaskan dan worth it banget.,positif,porsi,synthetic
+S-061,Tempatnya bersih nyaman higienis dan rapi saat ambil pesanan.,positif,kebersihan,synthetic
+S-062,Makanan terasa segar baru digoreng bersih dan sangat higienis.,positif,kebersihan,synthetic
+S-063,Minyaknya bersih ayamnya segar tidak berbau amis sangat bagus.,positif,kebersihan,synthetic
+S-064,Kualitas bahan segar terjamin bersih dan sangat memuaskan.,positif,kebersihan,synthetic
+S-065,Kondisi kotak makanan bersih tidak berminyak dan sangat rapi.,positif,kebersihan,synthetic
+S-066,Kualitas produk terjaga segar enak dan higienis sekali.,positif,kebersihan,synthetic
+S-067,Overall sangat puas belanja di Abata enak cepat dan memuaskan.,positif,umum_pos,synthetic
+S-068,Pengalaman pesan pertama kali sangat menyenangkan lancar tanpa kendala.,positif,umum_pos,synthetic
+S-069,Mantap banget recommended kualitas bagus pelayanan ramah dan cepat.,positif,umum_pos,synthetic
+S-070,Bagus sekali layanannya semua berjalan lancar tepat sesuai harapan.,positif,umum_pos,synthetic
+S-071,Keren enak murah dan memuaskan cocok jadi langganan tetap.,positif,umum_pos,synthetic
+S-072,Luar biasa puas dengan rasa porsi dan pelayanan Abata hari ini.,positif,umum_pos,synthetic
+S-073,Ayamnya keras asin tidak enak dan saya sangat kecewa.,negatif,rasa_ayam,synthetic
+S-074,Daging ayam masih mentah kurang matang mengecewakan dan tidak layak.,negatif,rasa_ayam,synthetic
+S-075,Tepungnya lembek terlalu berminyak kurang enak dan buruk kualitasnya.,negatif,rasa_ayam,synthetic
+S-076,Rasa ayamnya hambar tidak ada bumbu mengecewakan sekali.,negatif,rasa_ayam,synthetic
+S-077,Kulit ayamnya gosong pahit keras dan benar-benar tidak enak.,negatif,rasa_ayam,synthetic
+S-078,Rasa fried chicken sangat mengecewakan dingin dan berbau amis.,negatif,rasa_ayam,synthetic
+S-079,Nasi kebulinya terlalu lembek hambar kurang enak dan mengecewakan.,negatif,nasi_kebuli,synthetic
+S-080,Nasinya kering keras tidak enak seperti sudah lama dan dingin.,negatif,nasi_kebuli,synthetic
+S-081,Nasi kebuli yang datang dingin menggumpal dan buruk rasanya.,negatif,nasi_kebuli,synthetic
+S-082,Rasa nasinya terlalu asin tidak cocok dan membuat tidak puas.,negatif,nasi_kebuli,synthetic
+S-083,Porsi nasi kebulinya sedikit sekali kurang pas dan mengecewakan.,negatif,nasi_kebuli,synthetic
+S-084,Paket nasi putihnya dingin keras kurang bumbu dan tidak enak.,negatif,nasi_kebuli,synthetic
+S-085,Harganya terlalu mahal tidak sepadan dan mengecewakan sekali.,negatif,harga,synthetic
+S-086,Kurang worth it harga mahal tetapi porsinya sangat sedikit.,negatif,harga,synthetic
+S-087,Tambahan sausnya terlalu mahal isinya sedikit dan tidak memuaskan.,negatif,harga,synthetic
+S-088,Tidak worth it sama sekali dibanding harga yang harus dibayar.,negatif,harga,synthetic
+S-089,Kecewa karena harga berbeda tidak sesuai katalog dan terlalu mahal.,negatif,harga,synthetic
+S-090,Harga naik drastis tanpa info jelas kualitas menurun dan buruk.,negatif,harga,synthetic
+S-091,Websitenya sering error gagal submit dan sangat membingungkan.,negatif,website,synthetic
+S-092,Pesanan tidak tercatat di sistem error padahal sudah kirim kecewa.,negatif,website,synthetic
+S-093,Kode pesanan tidak ditemukan gagal melacak status sangat buruk.,negatif,website,synthetic
+S-094,Gagal mengunggah bukti pembayaran error terus dan sulit dipakai.,negatif,website,synthetic
+S-095,Tampilan halaman checkout membingungkan lambat dan rusak di HP.,negatif,website,synthetic
+S-096,Website lambat gagal memuat menu dan tidak bisa dipakai pesan.,negatif,website,synthetic
+S-097,Pesanan saya lambat sekali terlambat satu jam dan sudah dingin.,negatif,kecepatan,synthetic
+S-098,Waktu tunggu terlalu lama lambat padahal outlet sepi sangat kecewa.,negatif,kecepatan,synthetic
+S-099,Pengiriman sangat lambat terlambat makanan sampai dingin dan lembek.,negatif,kecepatan,synthetic
+S-100,Lama sekali diproses lambat bikin kecewa dan membuang waktu.,negatif,kecepatan,synthetic
+S-101,Status pesanan tidak berubah sejak lama belum diproses mengecewakan.,negatif,kecepatan,synthetic
+S-102,Respon admin sangat lambat terlambat membalas dan tidak membantu.,negatif,kecepatan,synthetic
+S-103,Sambal pahit aneh tidak enak dan saus tartarnya berbau basi.,negatif,addon,synthetic
+S-104,Saus keju rasanya hambar terlalu encer kurang enak mengecewakan.,negatif,addon,synthetic
+S-105,Sambal yang diberikan basi rusak sehingga terpaksa saya buang kecewa.,negatif,addon,synthetic
+S-106,Susu kurmanya kurang dingin rasanya asam tidak segar dan buruk.,negatif,addon,synthetic
+S-107,Porsi sambal sangat pelit sedikit kurang dan tidak sepadan harga.,negatif,addon,synthetic
+S-108,Add-on sambal hijau yang sudah dibayar tidak dikirim tertinggal kecewa.,negatif,addon,synthetic
+S-109,Kemasan penyok rusak berantakan dan saus tumpah saat diterima.,negatif,kemasan,synthetic
+S-110,Bungkus makanannya kurang rapat bocor membuat ayam lembek dingin.,negatif,kemasan,synthetic
+S-111,Packingnya berantakan tidak rapi kotor dan plastiknya sobek rusak.,negatif,kemasan,synthetic
+S-112,Sambal tumpah bercampur ke nasi padahal minta dipisah mengecewakan.,negatif,kemasan,synthetic
+S-113,Wadah bocor rusak kemasan berantakan membuat makanan basah kotor.,negatif,kemasan,synthetic
+S-114,Saus tumpah di dalam tas kemasan tidak aman dan sangat buruk.,negatif,kemasan,synthetic
+S-115,Kapok tidak mau pesan lagi karena kualitasnya buruk dan kecewa.,negatif,repeat_order,synthetic
+S-116,Tidak puas dengan pesanan ini menyesal beli dan tidak akan ulang.,negatif,repeat_order,synthetic
+S-117,Saya tidak merekomendasikan tempat ini buruk lambat dan mengecewakan.,negatif,repeat_order,synthetic
+S-118,Pengalaman buruk sekali kecewa kapok tidak mau belanja di sini lagi.,negatif,repeat_order,synthetic
+S-119,Menyesal pesan di sini hasilnya tidak sesuai harapan sangat buruk.,negatif,repeat_order,synthetic
+S-120,Kualitasnya menurun jauh tidak enak lagi dan bikin kecewa.,negatif,repeat_order,synthetic
+S-121,Pelayanan kurang ramah cuek dan admin sangat lambat membalas keluhan.,negatif,pelayanan,synthetic
+S-122,Saya kecewa tidak ada tanggapan saat melaporkan pesanan salah kirim.,negatif,pelayanan,synthetic
+S-123,Sikap pelayanan buruk tidak sopan dan tidak membantu saat ada masalah.,negatif,pelayanan,synthetic
+S-124,Komplain saya belum ditindaklanjuti lama sekali mengecewakan.,negatif,pelayanan,synthetic
+S-125,Komunikasi dengan admin sulit membingungkan dan informasinya salah.,negatif,pelayanan,synthetic
+S-126,Pembayaran belum dikonfirmasi terlalu lama lambat dan buruk sekali.,negatif,pelayanan,synthetic
+S-127,Porsinya sangat sedikit kurang sekali tidak sesuai gambar katalog.,negatif,porsi,synthetic
+S-128,Jumlah ayamnya kurang satu potong salah kirim sangat mengecewakan.,negatif,porsi,synthetic
+S-129,Menu yang diterima salah berbeda dari pesanan saya tidak sesuai.,negatif,porsi,synthetic
+S-130,Pesan nasi kebuli tapi yang datang salah malah nasi putih kecewa.,negatif,porsi,synthetic
+S-131,Salah kirim pesanan item tertinggal kurang lengkap dan buruk.,negatif,porsi,synthetic
+S-132,Isiannya tidak lengkap banyak yang kurang dan tidak memuaskan.,negatif,porsi,synthetic
+S-133,Kurang higienis kotor ditemukan kertas kotor di dalam kotak kecewa.,negatif,kebersihan,synthetic
+S-134,Makanannya tidak segar minyaknya lama kotor dan kurang sehat.,negatif,kebersihan,synthetic
+S-135,Aroma ayamnya amis bau tidak segar bikin tidak jadi makan buruk.,negatif,kebersihan,synthetic
+S-136,Kondisi kemasan luar kotor berminyak berantakan dan kurang bersih.,negatif,kebersihan,synthetic
+S-137,Tempatnya kotor tidak rapi dan kurang higienis sangat mengecewakan.,negatif,kebersihan,synthetic
+S-138,Makanan terasa basi tidak segar berbau aneh dan buruk sekali.,negatif,kebersihan,synthetic
+S-139,Overall sangat kecewa tidak puas buruk dari awal sampai akhir.,negatif,umum_neg,synthetic
+S-140,Pengalaman pesan hari ini sangat mengecewakan lambat salah dan buruk.,negatif,umum_neg,synthetic
+S-141,Jelek banget kualitasnya mengecewakan tidak sesuai harapan sama sekali.,negatif,umum_neg,synthetic
+S-142,Buruk sekali pelayanannya banyak masalah salah dan sangat tidak puas.,negatif,umum_neg,synthetic
+S-143,Kecewa berat pesanan salah datang lambat dingin dan saus tumpah.,negatif,umum_neg,synthetic
+S-144,Tidak puas kualitas rendah mengecewakan dan sangat buruk pelayanannya.,negatif,umum_neg,synthetic

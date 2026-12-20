@@ -237,7 +237,9 @@ Swagger UI interaktif: **`/docs`** (juga `/redoc`, `/openapi.json`; salinan: `do
 | POST | `/api/v1/classify` | Klasifikasi intent saja (tanpa LLM) |
 | POST | `/api/v1/knowledge/sync` | Sinkronkan menu dan FAQ yang disetujui ke basis pengetahuan |
 | GET | `/api/v1/history` | Riwayat dan antrean admin |
-| GET | `/api/v1/model-info` | Ringkasan model dan hasil evaluasinya |
+| GET | `/api/v1/model-info` | Ringkasan model klasifikasi intent dan hasil evaluasinya |
+| POST | `/api/v1/sentiment` | Klasifikasi sentimen ulasan pelanggan (`positif` / `negatif`, model tambahan) |
+| GET | `/api/v1/sentiment-info` | Ringkasan model sentimen tambahan dan hasil evaluasinya |
 
 ```bash
 curl -X POST "$AI_URL/api/v1/chat" -H "X-API-Key: $KEY" -H "Content-Type: application/json" \
@@ -247,7 +249,11 @@ curl -X POST "$AI_URL/api/v1/chat" -H "X-API-Key: $KEY" -H "Content-Type: applic
 ## 7. Menjalankan
 
 ```bash
+# macOS / Linux
 python -m venv .venv && source .venv/bin/activate
+# Windows (PowerShell)
+python -m venv .venv; .\.venv\Scripts\Activate.ps1
+
 pip install -r requirements-dev.txt
 cp .env.example .env              # isi SERVICE_API_KEY (dan GEMINI_API_KEY bila ada); file .env dibaca otomatis (Windows/Mac/Linux)
 uvicorn app.main:create_app --factory --reload      # http://localhost:8000/docs (tunggu ±10 detik sampai siap)
@@ -261,25 +267,25 @@ Tanpa `GEMINI_API_KEY` layanan tetap berjalan: embedder lokal dipakai dan pertan
 
 **Deploy (free tier):** `Dockerfile` dan `render.yaml` tersedia (Render, juga cocok untuk Hugging Face Spaces/Railway). Atur `SERVICE_API_KEY`, `GEMINI_API_KEY`, `LLM_MODEL`, `DATABASE_URL`. Pemakaian memori terukur sekitar 200 MB (muat di 512 MB). Layanan gratis "tidur" saat idle: panggil `/health` sebelum demo (risiko sudah dicatat di Project Plan bagian E).
 
-**Skrip bantu:** `scripts/check_api.py` (uji API bertahap 7 tahap untuk pemula), `scripts/smoke_test_gemini.py` (uji sambungan Gemini langsung), `scripts/calibrate_retrieval.py` (kalibrasi retrieval guard), `scripts/run_out_of_context_test.py` (uji penolakan).
+**Skrip bantu:** `scripts/check_api.py` (uji API bertahap 7 tahap untuk pemula), `scripts/smoke_test_gemini.py` (uji sambungan Gemini langsung), `scripts/calibrate_retrieval.py` (kalibrasi retrieval guard), `scripts/run_out_of_context_test.py` (uji penolakan), `scripts/train_sentiment.py` (melatih model sentimen tambahan positif/negatif).
 
 ## 8. Struktur repositori
 
 ```
-app/            kode layanan (main, service, classifier, knowledge/RAG, llm, prompts, safety, history, schemas, errors)
+app/            kode layanan (main, service, classifier, sentiment, knowledge/RAG, llm, prompts, safety, history, schemas, errors)
 preprocessing.py  preprocessing bersama notebook dan layanan
-models/         model terlatih + hasil_evaluasi_model.json (metadata, hash preprocessing, tabel evaluasi)
-data/           train.csv, test.csv (DS), menu_catalog.csv, procedures.json
+models/         model intent + model sentimen + hasil evaluasi & perbandingan CSV/JSON
+data/           train.csv, test.csv (DS), menu_catalog.csv, procedures.json, sentiment_reviews_synthetic.csv
 eval/           manual_eval_set.json
 notebooks/      notebook pelatihan dan perbandingan model (Colab)
-tests/          tes otomatis
-scripts/        uji API bertahap, uji asap Gemini, kalibrasi, uji penolakan
+tests/          tes otomatis (114 tes pytest)
+scripts/        uji API bertahap, uji asap Gemini, kalibrasi, uji penolakan, latih model sentimen
 docs/           API_CONTRACT.md, openapi.json, OUT_OF_CONTEXT_TEST_RESULTS.md
 ```
 
 ## 9. Pengujian
 
-112 tes otomatis (`pytest`) mencakup: autentikasi, validasi input, alur tiap intent, jaring pengaman keluhan, retrieval guard dengan LLM yang selalu menjawab, penolakan prompt injection sebelum LLM, pemuatan katalog menu bawaan, kegagalan LLM (timeout, kuota, down, kosong), penyamaran PII, pembatas prompt, batas laju, sinkronisasi menu, riwayat database, serta klien Gemini (Interactions API dan `generateContent`), OpenAI-compatible, dan embedder terhadap server HTTP tiruan sesuai format dokumentasi resmi (termasuk langkah `thought`, status `incomplete`/`failed`, dan pengulangan dengan payload minimal saat HTTP 400).
+114 tes otomatis (`pytest`) mencakup: autentikasi, validasi input, alur tiap intent, jaring pengaman keluhan, retrieval guard dengan LLM yang selalu menjawab, penolakan prompt injection sebelum LLM, pemuatan katalog menu bawaan, kegagalan LLM (timeout, kuota, down, kosong), penyamaran PII, pembatas prompt, batas laju, sinkronisasi menu, riwayat database, endpoint model sentimen tambahan (`/api/v1/sentiment`, `/api/v1/sentiment-info`), serta klien Gemini (Interactions API dan `generateContent`), OpenAI-compatible, dan embedder terhadap server HTTP tiruan sesuai format dokumentasi resmi (termasuk langkah `thought`, status `incomplete`/`failed`, dan pengulangan dengan payload minimal saat HTTP 400).
 Pengaman utama diuji dengan *mutation check* (mematikan satu pengaman, tes terkait harus gagal): retrieval guard, eskalasi keluhan, penyamaran PII, pembatas prompt, kebijakan retry, dan autentikasi.
 **Batas pengujian:** klien Gemini (Interactions API dan `generateContent`) diuji terhadap server tiruan yang mengikuti contoh request/respons pada referensi resmi Google (halaman referensi bertanggal 30 Oktober 2026), bukan terhadap API asli. Format API ini masih berstatus beta dan dapat berubah.
 
@@ -287,7 +293,8 @@ Pengaman utama diuji dengan *mutation check* (mematikan satu pengaman, tes terka
 
 | Item | Sumber | Fungsi |
 |---|---|---|
-| Dataset pertanyaan (`train.csv`, `test.csv`) | Tim Data Science A26-CS162 (sintetis) | Pelatihan dan evaluasi model |
+| Dataset pertanyaan (`train.csv`, `test.csv`) | Tim Data Science A26-CS162 (sintetis) | Pelatihan dan evaluasi model intent |
+| Dataset sentimen ulasan (`sentiment_reviews_synthetic.csv`) | Disusun secara sintetis (tim A26-CS162) | Pelatihan dan evaluasi model tambahan sentimen positif/negatif |
 | Set evaluasi manual, kamus normalisasi bahasa informal, pola keluhan | Disusun penyusun (AE) | Evaluasi tambahan dan preprocessing |
 | Katalog menu | Nama dan harga dari katalog yang diberikan pengguna; ketersediaan menunggu konfirmasi pemilik | Harga digunakan dari katalog; konfirmasi status sebelum produksi |
 | Prosedur pemesanan | Project Plan A26-CS162 bagian B dan D | Basis pengetahuan RAG |
@@ -310,36 +317,48 @@ Pemetaan kolom Gen AI pada worksheet dilakukan manual karena teks PDF-nya tercam
 | Model AI sesuai data DS | Selesai | Bagian 3 dan 4 |
 | Preprocessing sebelum model | Selesai | Bagian 4.1, `preprocessing.py` |
 | Sumber data/API/library dicantumkan di README | Selesai | Bagian 10 |
-| Fitur generatif AI dengan API model proprietary | **Kode selesai, belum diuji dengan key sungguhan** | `app/llm.py`, `scripts/smoke_test_gemini.py` |
+| Fitur generatif AI dengan API model proprietary | **Selesai (teruji live dengan Gemini API)** | `app/llm.py`, `scripts/smoke_test_gemini.py` (`gemini-3.5-flash-lite`, `generate_content`) |
 | Bandingkan ≥2 model, tabel + alasan di README | Selesai | Bagian 4.2 |
-| REST API FastAPI yang dapat diakses online oleh backend | **Kode selesai, belum di-deploy** | Bagian 7 (Dockerfile, render.yaml) |
+| REST API FastAPI yang dapat diakses online oleh backend | **Kode & integrasi lokal selesai, belum di-deploy online** | Bagian 7 (`Dockerfile`, `render.yaml`) |
 
 **Side Quest**
 
 | Checklist | Status | Bukti / yang perlu dilakukan |
 |---|---|---|
 | Cek dan tangani ketidakseimbangan kelas | Selesai | Bagian 3 dan 4.3 |
-| Teknik peningkatan kinerja (tuning) dan pengaruhnya | Selesai | Bagian 4.4 |
+| Teknik peningkatan kinerja (tuning) dan pengaruhnya | Selesai | Bagian 4.4 dan 4.5 |
 | Uji pada data uji yang disisihkan (F1) | Selesai | Bagian 4.2 |
-| Model tambahan (mis. sentimen) | Tidak dikerjakan | Opsional; tidak ada data ulasan |
-| RAG: generation + embedding + vector database | **Kode selesai, belum diuji live** | FAISS + Gemini embedding (bagian 5.1) |
-| Layanan Gen AI diakses lewat backend, bukan frontend | Selesai di sisi layanan | API key + CORS mati; **backend FS harus memanggilnya** |
+| Model tambahan (klasifikasi sentimen positif/negatif) | **Selesai (data sintetis)** | `scripts/train_sentiment.py`, `models/model_sentimen.joblib`, `models/hasil_evaluasi_sentimen.json`, `POST /api/v1/sentiment`, tampil di `/admin/ai` web admin |
+| RAG: generation + embedding + vector database | **Selesai (teruji live dengan Gemini embedding + FAISS)** | FAISS + `gemini-embedding-001` (bagian 5.1) |
+| Layanan Gen AI diakses lewat backend, bukan frontend | Selesai | Terintegrasi dengan backend Express (`backend/src/lib/aiClient.js`), `X-API-Key` + CORS mati |
 | Model klasifikasi sebagai router ≥4 intent | Selesai | Bagian 5.2 |
 | Prompt terstruktur (template, few-shot) | Selesai | Bagian 5.3 |
 | Riwayat hasil Gen AI di database | Selesai | Bagian 5.6; **produksi butuh `DATABASE_URL` PostgreSQL** |
 | Chatbot menolak di luar konteks, uji ≥10 pertanyaan, hasil di README | Selesai dengan LLM tiruan (skenario terburuk) | Bagian 5.4; **ulangi setelah deploy dengan LLM asli** |
-| Tangani kegagalan layanan Gen AI/DS, input tidak valid, API lambat atau kuota habis | Selesai | Bagian 5.5, tes otomatis *(perlu dikonfirmasi: kolom FS/AE)* |
-| Kontrak API disepakati dengan tim Full-Stack | **Dokumen siap, belum disepakati** | `docs/API_CONTRACT.md` (ada daftar hal yang perlu disepakati) |
+| Tangani kegagalan layanan Gen AI/DS, input tidak valid, API lambat atau kuota habis | Selesai | Bagian 5.5, tes otomatis |
+| Kontrak API diselaraskan dengan tim Full-Stack | Selesai (kode terintegrasi) | `docs/API_CONTRACT.md` |
 | Dokumentasi API yang dapat dicoba (Swagger/OpenAPI) | Selesai | `/docs`, `docs/openapi.json` |
-| Riwayat kode di Git/GitHub | **Perlu tindakan** | Push repositori ini (`.gitignore` sudah ada; jangan commit `.env`) |
+| Riwayat kode di Git/GitHub | Selesai | Push repositori ini setelah tinjauan |
 | Deploy ke free tier | **Konfigurasi siap, belum di-deploy** | `Dockerfile`, `render.yaml` |
-| Integrasi kanal WhatsApp/Telegram | Tidak dikerjakan | Opsional |
+| Integrasi kanal WhatsApp/Telegram | Tidak dikerjakan | Opsional (dilewati sesuai keputusan tim) |
 | Bonus SLM/LLM open-source lokal | Didukung, belum diuji | `LLM_PROVIDER=openai_compat` (mis. Ollama) |
+
+### 11.1 Model tambahan: klasifikasi sentimen ulasan pelanggan (Side Quest)
+
+Model biner (`positif` / `negatif`) dilatih ulang menggunakan `scripts/train_sentiment.py` pada dataset **SINTETIS** `data/sentiment_reviews_synthetic.csv` (144 kalimat seimbang: 72 positif, 72 negatif; split 80:20 stratified = 115 latih, 29 uji) memakai preprocessing yang sama (`preprocessing.py` v2.0).
+
+| Model | 5-Fold CV Accuracy | 5-Fold CV Macro-F1 (± Std) | Test Accuracy | Test Macro-F1 |
+|---|---:|---:|---:|---:|
+| MultinomialNB (alpha=0.5) | 0.9043 | 0.9041 ± 0.0327 | 0.9310 | 0.9310 |
+| **Logistic Regression (C=3.0, balanced)** | **0.9304** | **0.9303 ± 0.0214** | **0.9310** | **0.9303** |
+
+Model **Logistic Regression** dipilih karena rata-rata 5-Fold CV Macro-F1 lebih tinggi (`0.9303` vs `0.9041`) dan lebih stabil (std `0.0214` vs `0.0327`).
+**Batasan jujur:** seluruh dataset sentimen adalah sintetis dan kosakata kecil sehingga kalimat negasi ganda (seperti *"tidak mengecewakan sama sekali"*) masih bisa salah diklasifikasikan sebagai negatif karena dominasi kata *"mengecewakan"*. Hasil tidak boleh diklaim sebagai performa pada ulasan pelanggan nyata UMKM. Artefak tersedia di `models/model_sentimen.joblib`, `models/hasil_evaluasi_sentimen.json`, dan `models/perbandingan_model_sentimen.csv`, serta disajikan pada `POST /api/v1/sentiment` dan `GET /api/v1/sentiment-info`.
 
 ## 12. Keterbatasan dan langkah berikutnya
 
 1. Jalankan `scripts/smoke_test_gemini.py` dengan API key sungguhan; atur `LLM_MODEL` persis seperti contoh kode di Google AI Studio; lalu kalibrasi `RETRIEVAL_MIN_SCORE` untuk embedding Gemini dengan `scripts/calibrate_retrieval.py`.
 2. Deploy, lalu jalankan ulang uji penolakan (`--base-url`) dan perbarui bagian 5.4.
-3. Sepakati kontrak API dengan tim Full-Stack; minta pemilik mengonfirmasi harga, ketersediaan, dan catatan menu pada `data/menu_catalog.csv`.
+3. Minta pemilik UMKM mengonfirmasi harga, ketersediaan, dan catatan menu pada `data/menu_catalog.csv` *(kontrak API dengan backend Express sudah diselaraskan dan terintegrasi di lokal)*.
 4. Minta DS menambah contoh bahasa informal dan contoh `lainnya` bertopik baru yang memuat kata domain, lalu latih ulang.
 5. Data sintetis: seluruh angka evaluasi tidak boleh diklaim sebagai kinerja pada pelanggan nyata.

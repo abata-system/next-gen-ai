@@ -213,7 +213,8 @@ def test_preprocessing_matches_training_hash():
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
     info = json.loads((root / "models" / "hasil_evaluasi_model.json").read_text(encoding="utf-8"))
-    assert hashlib.sha256((root / "preprocessing.py").read_bytes()).hexdigest() == info["preprocessing_sha256"]
+    raw = (root / "preprocessing.py").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == info["preprocessing_sha256"]
 
 
 # ---------------------------------------------------------------- jaring pengaman keluhan

@@ -1,7 +1,6 @@
 # Kontrak API Layanan AI (v1)
 
-Dokumen ini adalah **usulan kontrak** antara layanan AI (FastAPI, jalur AE) dan backend (Express, jalur Full-Stack). Statusnya **belum disepakati**:
-tinjau bersama tim Full-Stack sebelum dipakai (lihat [daftar hal yang perlu disepakati](#hal-yang-perlu-disepakati-dengan-tim-full-stack)).
+Dokumen ini adalah **kontrak API yang telah diimplementasikan dan diselaraskan** antara layanan AI (FastAPI, jalur AE) dan backend (Express `/api/v1/...`, jalur Full-Stack).
 Spesifikasi mesin: `docs/openapi.json`, atau Swagger UI di `/docs`. Contoh respons menggunakan katalog menu dan LLM tiruan.
 
 ## Prinsip
@@ -22,6 +21,8 @@ Spesifikasi mesin: `docs/openapi.json`, atau Swagger UI di `/docs`. Contoh respo
 | POST | `/api/v1/knowledge/sync` | Sinkronkan menu dan FAQ ke basis pengetahuan |
 | GET | `/api/v1/history` | Riwayat dan antrean admin |
 | GET | `/api/v1/model-info` | Ringkasan model dan hasil evaluasi |
+| POST | `/api/v1/sentiment` | Klasifikasi sentimen ulasan/umpan balik (`positif`/`negatif`, model tambahan) |
+| GET | `/api/v1/sentiment-info` | Ringkasan model sentimen tambahan dan hasil evaluasinya |
 
 ### POST /api/v1/chat
 
@@ -319,15 +320,13 @@ router.post('/api/v1/assistant/chat', async (req, res) => {
 });
 ```
 
-## Hal yang perlu disepakati dengan tim Full-Stack
+## Status Penyelarasan dengan Backend Express (`ai-fullstack`)
 
-| # | Hal | Usulan AE |
+| # | Hal | Implementasi Terintegrasi |
 |---|---|---|
-| 1 | Nama endpoint backend untuk chat pelanggan | `POST /api/v1/assistant/chat` (backend), meneruskan ke `POST /api/v1/chat` layanan AI |
-| 2 | Pengiriman menu | Kirim `menu` pada setiap chat (sederhana, maks 100 item); `knowledge/sync` opsional |
-| 3 | Siapa yang menyimpan antrean admin | Backend menyimpan antrean dari `forward_to_owner`, atau membaca `GET /api/v1/history?forward_to_owner=true` |
-| 4 | Penanganan `escalated` (keluhan) di dashboard admin | Tampilkan sebagai keluhan baru; sertakan `session_id` |
-| 5 | Database riwayat | Layanan AI menyimpan di `ai_chat_history` pada PostgreSQL yang sama (`DATABASE_URL`), atau database terpisah |
-| 6 | Penamaan field (snake_case) dan format kode error | Seperti dokumen ini |
-| 7 | Timeout dan perilaku saat layanan AI mati | Timeout 25 detik; lihat contoh `FALLBACK` di atas |
-| 8 | Pengelolaan `SERVICE_API_KEY` | Disimpan sebagai environment variable di backend dan layanan AI, tidak di repository |
+| 1 | Endpoint backend untuk chat pelanggan | `POST /api/v1/chat` (backend Express) → `POST /api/v1/chat` (FastAPI) via `backend/src/lib/aiClient.js` |
+| 2 | Pengiriman menu & sinkronisasi | Backend mengirim `menu` pada setiap `/api/v1/chat` dan memanggil `/api/v1/knowledge/sync` otomatis saat admin mengubah menu |
+| 3 | Antrean admin & riwayat | Layanan AI menyimpan `ai_chat_history`; backend menyimpan `percakapan_chat`/`pesan_chat` dan mem-proxy antrean lewat `GET /api/v1/admin/ai/history` |
+| 4 | Analisis sentimen tambahan | Backend mem-proxy `POST /api/v1/admin/ai/sentiment` → `POST /api/v1/sentiment` (tampil di halaman `/admin/ai`) |
+| 5 | Timeout & fallback | Timeout 25 detik; 429/422 diteruskan dengan pesan jelas; layanan mati/timeout jatuh ke `fallback` tanpa mengganggu pemesanan |
+| 6 | Pengelolaan `SERVICE_API_KEY` | Disimpan sebagai environment variable di backend (`AI_SERVICE_API_KEY`) dan layanan AI (`SERVICE_API_KEY`), tidak pernah dikirim ke frontend |

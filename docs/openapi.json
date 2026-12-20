@@ -101,6 +101,146 @@
         ]
       }
     },
+    "/api/v1/sentiment": {
+      "post": {
+        "tags": [
+          "model"
+        ],
+        "summary": "Klasifikasi sentimen ulasan/umpan balik pelanggan (positif/negatif, model tambahan)",
+        "operationId": "sentiment_api_v1_sentiment_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SentimentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SentimentResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/sentiment-info": {
+      "get": {
+        "tags": [
+          "model"
+        ],
+        "summary": "Ringkasan model sentimen tambahan dan hasil evaluasinya",
+        "operationId": "sentiment_info_api_v1_sentiment_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
     "/api/v1/chat": {
       "post": {
         "tags": [
@@ -1022,6 +1162,75 @@
           "price"
         ],
         "title": "MenuItem"
+      },
+      "SentimentInfo": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "enum": [
+              "positif",
+              "negatif"
+            ],
+            "title": "Label",
+            "description": "Prediksi sentimen: positif atau negatif"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "confidence"
+        ],
+        "title": "SentimentInfo"
+      },
+      "SentimentRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "examples": [
+              "Ayamnya enak banget dan pengirimannya cepat!"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "SentimentRequest"
+      },
+      "SentimentResponse": {
+        "properties": {
+          "sentiment": {
+            "$ref": "#/components/schemas/SentimentInfo"
+          },
+          "probabilities": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Probabilities"
+          },
+          "data_origin": {
+            "type": "string",
+            "title": "Data Origin",
+            "default": "synthetic"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sentiment",
+          "probabilities",
+          "request_id"
+        ],
+        "title": "SentimentResponse"
       },
       "SourceRef": {
         "properties": {

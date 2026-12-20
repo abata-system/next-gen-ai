@@ -9,6 +9,7 @@ import logging
 import re
 import secrets
 import uuid
+from pathlib import Path
 from typing import List, Optional
 
 from fastapi import Depends, FastAPI, Query, Request
@@ -25,7 +26,8 @@ from .history import History
 from .knowledge import KnowledgeBase, build_embedder
 from .llm import build_llm
 from .schemas import (ChatRequest, ChatResponse, ClassifyRequest, ClassifyResponse, ErrorResponse, HistoryItem, HistoryResponse,
-                      SyncRequest, SyncResponse)
+                      SentimentRequest, SentimentResponse, SyncRequest, SyncResponse)
+from .sentiment import SentimentAnalyzer
 from .service import ChatService
 
 log = logging.getLogger("ai-service")
@@ -59,10 +61,16 @@ def create_app(settings: Optional[Settings] = None, llm=None, embedder=None, his
                   openapi_url="/openapi.json" if s.enable_docs else None)
     app.state.settings = s
     app.state.service = None
+    app.state.sentiment = None
     app.state.startup_error = None
 
     try:
         classifier = IntentClassifier(s.model_path, s.model_info_path, s.confidence_threshold)
+        if Path(s.sentiment_model_path).exists():
+            try:
+                app.state.sentiment = SentimentAnalyzer(s.sentiment_model_path, s.sentiment_info_path)
+            except Exception as e:
+                log.warning("Model sentimen tambahan belum dimuat: %s", e)
         kb = KnowledgeBase(embedder or build_embedder(s), s.index_dir)
         try:
             kb.ensure(None)                                 # bangun indeks awal (katalog bawaan + prosedur)
@@ -136,6 +144,7 @@ def create_app(settings: Optional[Settings] = None, llm=None, embedder=None, his
         if svc is None:
             return JSONResponse({"status": "degraded", "error": request.app.state.startup_error, "version": SERVICE_VERSION}, status_code=503)
         return {"status": "ok", "version": SERVICE_VERSION, "model_loaded": True,
+                "sentiment_model_loaded": request.app.state.sentiment is not None,
                 "preprocessing_matches_training": svc.classifier.preprocessing_matches_training,
                 "knowledge_base": svc.kb.summary(),
                 "llm": {"configured": svc.llm is not None, "provider": getattr(svc.llm, "name", None), "model": getattr(svc.llm, "model", None)},
@@ -146,6 +155,24 @@ def create_app(settings: Optional[Settings] = None, llm=None, embedder=None, his
     def classify(body: ClassifyRequest, request: Request, svc: ChatService = Depends(get_service)):
         r = svc.classifier.predict(body.text)
         return {"intent": svc._intent_dict(r), "probabilities": r.probabilities, "request_id": rid_of(request)}
+
+    @app.post("/api/v1/sentiment", response_model=SentimentResponse, tags=["model"], responses=ERR,
+              summary="Klasifikasi sentimen ulasan/umpan balik pelanggan (positif/negatif, model tambahan)", dependencies=[Depends(require_key)])
+    def sentiment(body: SentimentRequest, request: Request):
+        analyzer: Optional[SentimentAnalyzer] = request.app.state.sentiment
+        if analyzer is None:
+            raise ModelNotReady("Model sentimen belum tersedia. Jalankan scripts/train_sentiment.py.")
+        r = analyzer.predict(body.text)
+        return {"sentiment": {"label": r.label, "confidence": r.confidence}, "probabilities": r.probabilities,
+                "data_origin": "synthetic", "request_id": rid_of(request)}
+
+    @app.get("/api/v1/sentiment-info", tags=["model"], responses=ERR, dependencies=[Depends(require_key)],
+             summary="Ringkasan model sentimen tambahan dan hasil evaluasinya")
+    def sentiment_info(request: Request):
+        analyzer: Optional[SentimentAnalyzer] = request.app.state.sentiment
+        if analyzer is None:
+            raise ModelNotReady("Model sentimen belum tersedia.")
+        return analyzer.summary()
 
     @app.post("/api/v1/chat", response_model=ChatResponse, tags=["chat"], responses=ERR, dependencies=[Depends(require_key)],
               summary="Jawab pertanyaan pelanggan (intent routing + RAG + LLM)")

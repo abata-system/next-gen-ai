@@ -1,0 +1,56 @@
+{
+  "model_terpilih": "logistic_regression",
+  "kelas": [
+    "negatif",
+    "positif"
+  ],
+  "preprocessing_version": "2.0",
+  "preprocessing_sha256": "4e2db1d5d4f711be797a6d79b26b27e677dbaafa1f20e60063bbc6b107f5697d",
+  "versi": {
+    "scikit_learn": "1.6.1",
+    "numpy": "2.2.6"
+  },
+  "data_origin": "synthetic",
+  "dataset": "data/sentiment_reviews_synthetic.csv",
+  "jumlah_data": {
+    "total": 144,
+    "train": 115,
+    "test": 29
+  },
+  "distribusi_kelas": {
+    "positif": 72,
+    "negatif": 72
+  },
+  "split_strategy": "stratified 80:20 (random_state=42) across 12 balanced topics per class",
+  "evaluasi_cv_5fold": {
+    "naive_bayes": {
+      "accuracy": 0.9043,
+      "precision_macro": 0.9096,
+      "recall_macro": 0.9061,
+      "f1_macro": 0.9041,
+      "f1_macro_std": 0.0327
+    },
+    "logistic_regression": {
+      "accuracy": 0.9304,
+      "precision_macro": 0.9311,
+      "recall_macro": 0.9311,
+      "f1_macro": 0.9303,
+      "f1_macro_std": 0.0214
+    }
+  },
+  "evaluasi_test_split": {
+    "naive_bayes": {
+      "accuracy": 0.931,
+      "precision_macro": 0.931,
+      "recall_macro": 0.931,
+      "f1_macro": 0.931
+    },
+    "logistic_regression": {
+      "accuracy": 0.931,
+      "precision_macro": 0.9412,
+      "recall_macro": 0.9286,
+      "f1_macro": 0.9303
+    }
+  },
+  "catatan": "Model tambahan (Side Quest) untuk klasifikasi sentimen ulasan/umpan balik pelanggan (positif/negatif). Seluruh data latih dan uji adalah SINTETIS; hasil bukan gambaran performa pada ulasan pelanggan nyata UMKM."
+}

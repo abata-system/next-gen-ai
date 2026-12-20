@@ -207,3 +207,25 @@ def test_prompt_injection_text_is_delimited(make_client):
     assert r["status"] == "answered" and c.llm.calls                      # harus benar-benar sampai ke LLM
     user = c.llm.calls[-1][1]
     assert user.count("<<<") == 1 and user.count(">>>") == 1              # pembatas tidak bisa ditutup dari dalam pertanyaan
+
+
+# ---------------------------------------------------------------- model tambahan: sentimen
+def test_sentiment_endpoint_and_info(client):
+    pos = client.post("/api/v1/sentiment", json={"text": "Ayamnya enak banget dan pengirimannya cepat"})
+    assert pos.status_code == 200
+    jp = pos.json()
+    assert jp["sentiment"]["label"] == "positif" and jp["data_origin"] == "synthetic"
+    assert abs(sum(jp["probabilities"].values()) - 1) < 0.01
+
+    neg = client.post("/api/v1/sentiment", json={"text": "Kecewa banget pesanan salah kirim dan lambat"})
+    assert neg.status_code == 200 and neg.json()["sentiment"]["label"] == "negatif"
+
+    info = client.get("/api/v1/sentiment-info")
+    assert info.status_code == 200 and info.json()["model_terpilih"] == "logistic_regression"
+    assert info.json()["data_origin"] == "synthetic"
+
+
+def test_sentiment_requires_api_key_and_validates_input(make_client):
+    c = make_client(api_key="rahasia")
+    assert c.post("/api/v1/sentiment", json={"text": "enak"}).status_code == 401
+    assert c.post("/api/v1/sentiment", json={"text": "   "}, headers={"X-API-Key": "rahasia"}).status_code == 422

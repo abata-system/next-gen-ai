@@ -58,6 +58,26 @@ class ClassifyResponse(BaseModel):
     request_id: str
 
 
+SentimentLabel = Literal["positif", "negatif"]
+
+
+class SentimentRequest(BaseModel):
+    text: str = Field(..., examples=["Ayamnya enak banget dan pengirimannya cepat!"])
+    _v = field_validator("text")(lambda cls, v: _clean_question(v))
+
+
+class SentimentInfo(BaseModel):
+    label: SentimentLabel = Field(..., description="Prediksi sentimen: positif atau negatif")
+    confidence: float = Field(..., ge=0, le=1)
+
+
+class SentimentResponse(BaseModel):
+    sentiment: SentimentInfo
+    probabilities: dict
+    data_origin: str = "synthetic"
+    request_id: str
+
+
 class ChatRequest(BaseModel):
     model_config = ConfigDict(json_schema_extra={"examples": [{
         "question": "Berapa harga Paket Nasi Kebuli Sayap?",

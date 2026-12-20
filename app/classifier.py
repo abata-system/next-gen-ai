@@ -43,7 +43,9 @@ class IntentClassifier:
         expected = self.info.get("preprocessing_sha256")
         if not expected:
             return None
-        actual = hashlib.sha256((BASE_DIR / "preprocessing.py").read_bytes()).hexdigest()
+        raw = (BASE_DIR / "preprocessing.py").read_bytes()
+        # Normalisasi CRLF -> LF agar hash konsisten lintas OS (Windows/Linux/macOS)
+        actual = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
         if actual != expected:
             log.warning("preprocessing.py BERBEDA dari versi saat model dilatih: prediksi bisa tidak konsisten. "
                         "Latih ulang model atau kembalikan preprocessing.py.")

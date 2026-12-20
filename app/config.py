@@ -73,6 +73,8 @@ class Settings:
     # model klasifikasi
     model_path: Path = BASE_DIR / "models" / "model_klasifikasi_pertanyaan.joblib"
     model_info_path: Path = BASE_DIR / "models" / "hasil_evaluasi_model.json"
+    sentiment_model_path: Path = BASE_DIR / "models" / "model_sentimen.joblib"
+    sentiment_info_path: Path = BASE_DIR / "models" / "hasil_evaluasi_sentimen.json"
     confidence_threshold: float = 0.5
 
     # LLM (generatif)
