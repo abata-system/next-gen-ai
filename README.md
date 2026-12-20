@@ -3,8 +3,12 @@
 Layanan AI untuk asisten virtual **Abata Saudi Fried Chicken**: klasifikasi intent pertanyaan pelanggan, RAG atas menu dan prosedur pemesanan,
 jawaban oleh LLM, penolakan sopan untuk pertanyaan di luar konteks, dan riwayat di database. Dipanggil oleh backend aplikasi (Express) lewat REST API (FastAPI).
 
-> **Status singkat:** kode, tes otomatis, dan evaluasi model selesai. Katalog menu dari lampiran sudah digunakan; konfirmasi harga/ketersediaan tetap diperlukan dari pemilik. **Belum dikerjakan/diuji:** deployment online, uji dengan API key LLM sungguhan,
-> dan penyepakatan kontrak API dengan tim Full-Stack. Rinciannya ada di [bagian 11](#11-status-checklist-tech-stack-jalur-ai-engineer).
+> **Live Production:**
+> - **AI Service (Vercel):** https://abata-ai-service.vercel.app (`/health`, `/docs`)
+> - **Backend Express (Vercel):** https://abata-backend.vercel.app
+> - **Frontend Web (Vercel):** https://abata-frontend.vercel.app
+>
+> **Status singkat:** kode, tes otomatis (114/114 `pytest`), evaluasi model, integrasi kontrak API dengan tim Full-Stack, uji live Gemini API (`gemini-3.5-flash-lite` + `gemini-embedding-001` + FAISS), dan **deployment produksi di Vercel** telah selesai dan terhubung ke NeonDB PostgreSQL. Konfirmasi harga/ketersediaan menu tetap diperlukan dari pemilik UMKM. Rincian lengkap ada di [bagian 11](#11-status-checklist-tech-stack-jalur-ai-engineer).
 
 ## 1. Masalah yang diselesaikan model
 
@@ -359,8 +363,7 @@ Model **Logistic Regression** dipilih karena rata-rata 5-Fold CV Macro-F1 lebih 
 
 ## 12. Keterbatasan dan langkah berikutnya
 
-1. Jalankan `scripts/smoke_test_gemini.py` dengan API key sungguhan; atur `LLM_MODEL` persis seperti contoh kode di Google AI Studio; lalu kalibrasi `RETRIEVAL_MIN_SCORE` untuk embedding Gemini dengan `scripts/calibrate_retrieval.py`.
-2. Deploy, lalu jalankan ulang uji penolakan (`--base-url`) dan perbarui bagian 5.4.
-3. Minta pemilik UMKM mengonfirmasi harga, ketersediaan, dan catatan menu pada `data/menu_catalog.csv` *(kontrak API dengan backend Express sudah diselaraskan dan terintegrasi di lokal)*.
-4. Minta DS menambah contoh bahasa informal dan contoh `lainnya` bertopik baru yang memuat kata domain, lalu latih ulang.
-5. Data sintetis: seluruh angka evaluasi tidak boleh diklaim sebagai kinerja pada pelanggan nyata.
+1. Jalankan ulang uji penolakan (`scripts/run_out_of_context_test.py --base-url https://abata-ai-service.vercel.app`) terhadap LLM Gemini live dan kalibrasi `RETRIEVAL_MIN_SCORE` untuk embedding Gemini dengan `scripts/calibrate_retrieval.py`, lalu perbarui bagian 5.4.
+2. Minta pemilik UMKM mengonfirmasi harga, ketersediaan, dan catatan menu pada `data/menu_catalog.csv` *(kontrak API dengan backend Express sudah diselaraskan, terintegrasi, dan live di Vercel)*.
+3. Minta DS menambah contoh bahasa informal dan contoh `lainnya` bertopik baru yang memuat kata domain, lalu latih ulang.
+4. Data sintetis: seluruh angka evaluasi tidak boleh diklaim sebagai kinerja pada pelanggan nyata.
