@@ -7,3 +7,4 @@ venv/
 data/chat_history.db
 data/index/
 *.egg-info/
+.vercel
