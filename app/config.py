@@ -114,6 +114,9 @@ class Settings:
         emb_provider = _env("EMBEDDING_PROVIDER") or ("gemini" if gemini_key else "local")
         info_path = Path(_env("MODEL_INFO_PATH", str(base.model_info_path)))
         origins = tuple(o.strip() for o in _env("ALLOWED_ORIGINS").split(",") if o.strip())
+        is_vercel = bool(_env("VERCEL"))
+        default_index_dir = Path("/tmp/abata-index") if is_vercel else base.index_dir
+        default_db_url = "sqlite:////tmp/chat_history.db" if is_vercel else base.database_url
         return replace(
             base,
             service_api_key=_env("SERVICE_API_KEY"),
@@ -139,7 +142,7 @@ class Settings:
             embedding_task_types=_env_bool("EMBEDDING_TASK_TYPES", True),
             retrieval_top_k=_env_int("RETRIEVAL_TOP_K", base.retrieval_top_k),
             retrieval_min_score=_env_float("RETRIEVAL_MIN_SCORE", 0.30 if emb_provider == "local" else 0.0),   # 0.30 dikalibrasi untuk embedder lokal; Gemini: kalibrasi dulu
-            index_dir=Path(_env("INDEX_DIR", str(base.index_dir))),
-            database_url=_env("DATABASE_URL", base.database_url),
+            index_dir=Path(_env("INDEX_DIR", str(default_index_dir))),
+            database_url=_env("DATABASE_URL", default_db_url),
             rate_limit_per_minute=_env_int("RATE_LIMIT_PER_MINUTE", base.rate_limit_per_minute),
         )

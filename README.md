@@ -265,7 +265,9 @@ Tanpa `GEMINI_API_KEY` layanan tetap berjalan: embedder lokal dipakai dan pertan
 
 **Melatih ulang model** (data DS baru): jalankan notebook di Colab, unduh `artifacts_ai.zip`, salin `model_klasifikasi_pertanyaan.joblib` dan `hasil_evaluasi_model.json` ke `models/`, dan **samakan versi `scikit-learn`/`numpy` di `requirements.txt`** dengan yang tercatat di JSON (`versi`). Model dan `preprocessing.py` harus berasal dari pelatihan yang sama (diperiksa lewat hash).
 
-**Deploy (free tier):** `Dockerfile` dan `render.yaml` tersedia (Render, juga cocok untuk Hugging Face Spaces/Railway). Atur `SERVICE_API_KEY`, `GEMINI_API_KEY`, `LLM_MODEL`, `DATABASE_URL`. Pemakaian memori terukur sekitar 200 MB (muat di 512 MB). Layanan gratis "tidur" saat idle: panggil `/health` sebelum demo (risiko sudah dicatat di Project Plan bagian E).
+**Deploy (free tier):**
+- **Vercel Serverless (terpisah):** tersedia `api/index.py`, `vercel.json` (`maxDuration: 60` dan `excludeFiles` untuk memangkas file non-runtime), `.vercelignore`, dan `.python-version` (`3.12`). Saat variabel `VERCEL` aktif, cache indeks FAISS otomatis diarahkan ke `/tmp/abata-index`. Atur Environment Variables di proyek Vercel: `SERVICE_API_KEY`, `GEMINI_API_KEY`, `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.5-flash-lite`, `LLM_API_STYLE=generate_content`, `EMBEDDING_PROVIDER=gemini`, `EMBEDDING_MODEL=gemini-embedding-001`, `EMBEDDING_DIM=768`, `ENABLE_DOCS=true`, `RATE_LIMIT_PER_MINUTE=60`, serta `DATABASE_URL` (URL **pooler** Neon PostgreSQL; bila `psycopg2` menolak `channel_binding=require`, hapus parameter itu dan sisakan `sslmode=require`). *Catatan:* jika ukuran bundle Python (`numpy`/`scipy`/`scikit-learn`/`faiss-cpu`) melebihi batas fungsi standar Vercel (500 MB), aktifkan *Fluid Compute / Large Functions* (`VERCEL_SUPPORT_LARGE_FUNCTIONS=1`) atau gunakan `Dockerfile` / `render.yaml`.
+- **Docker / Render / Hugging Face Spaces / Railway:** `Dockerfile` dan `render.yaml` tetap tersedia (pemakaian memori terukur sekitar 200 MB, muat di 512 MB). Layanan gratis "tidur" saat idle: panggil `/health` sebelum demo (risiko sudah dicatat di Project Plan bagian E).
 
 **Skrip bantu:** `scripts/check_api.py` (uji API bertahap 7 tahap untuk pemula), `scripts/smoke_test_gemini.py` (uji sambungan Gemini langsung), `scripts/calibrate_retrieval.py` (kalibrasi retrieval guard), `scripts/run_out_of_context_test.py` (uji penolakan), `scripts/train_sentiment.py` (melatih model sentimen tambahan positif/negatif).
 
@@ -319,7 +321,7 @@ Pemetaan kolom Gen AI pada worksheet dilakukan manual karena teks PDF-nya tercam
 | Sumber data/API/library dicantumkan di README | Selesai | Bagian 10 |
 | Fitur generatif AI dengan API model proprietary | **Selesai (teruji live dengan Gemini API)** | `app/llm.py`, `scripts/smoke_test_gemini.py` (`gemini-3.5-flash-lite`, `generate_content`) |
 | Bandingkan ≥2 model, tabel + alasan di README | Selesai | Bagian 4.2 |
-| REST API FastAPI yang dapat diakses online oleh backend | **Kode & integrasi lokal selesai, belum di-deploy online** | Bagian 7 (`Dockerfile`, `render.yaml`) |
+| REST API FastAPI yang dapat diakses online oleh backend | **Kode, integrasi lokal & config Vercel siap; menunggu verifikasi URL publik** | Bagian 7 (`api/index.py`, `vercel.json`, `Dockerfile`, `render.yaml`) |
 
 **Side Quest**
 
@@ -339,7 +341,7 @@ Pemetaan kolom Gen AI pada worksheet dilakukan manual karena teks PDF-nya tercam
 | Kontrak API diselaraskan dengan tim Full-Stack | Selesai (kode terintegrasi) | `docs/API_CONTRACT.md` |
 | Dokumentasi API yang dapat dicoba (Swagger/OpenAPI) | Selesai | `/docs`, `docs/openapi.json` |
 | Riwayat kode di Git/GitHub | Selesai | Push repositori ini setelah tinjauan |
-| Deploy ke free tier | **Konfigurasi siap, belum di-deploy** | `Dockerfile`, `render.yaml` |
+| Deploy ke free tier | **Konfigurasi siap (Vercel + Docker/Render), menunggu deploy publik** | `api/index.py`, `vercel.json`, `.vercelignore`, `.python-version`, `Dockerfile`, `render.yaml` |
 | Integrasi kanal WhatsApp/Telegram | Tidak dikerjakan | Opsional (dilewati sesuai keputusan tim) |
 | Bonus SLM/LLM open-source lokal | Didukung, belum diuji | `LLM_PROVIDER=openai_compat` (mis. Ollama) |
 

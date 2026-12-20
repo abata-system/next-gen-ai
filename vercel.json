@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{.venv/**,venv/**,tests/**,notebooks/**,docs/**,eval/**,scripts/**,data/train.csv,data/test.csv,data/sentiment_reviews_synthetic.csv,data/chat_history.db,data/index/**,**/*.md}"
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/index.py" }
+  ]
+}
